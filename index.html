@@ -627,12 +627,10 @@ function art(t){const W='rgba(255,255,255,.95)';const A={
  };return A[t]||A.sun}
 function poster(e,size){const p=POSTER[e.id]||{h:e.cat,bg:['#2F55E4','#5B36E8'],c:'#fff',art:'sun'};const [st,sc]=regStatus(e);
  return `<div class="poster ${size||''}" style="background:linear-gradient(140deg,${p.bg[0]},${p.bg[1]})"><span class="ptag">${e.theme==='Performing Arts'?'Performing Arts':e.cat}</span><div class="phead" style="color:${p.c}">${p.h.split('|').join('<br>')}</div>${art(p.art)}${size==='lg'?'':`<span class="pstatus st-${sc}">${st}</span>`}</div>`}
-const LIKED=new Set([3]);
-function like(id,ev_){ev_.stopPropagation();LIKED.has(id)?LIKED.delete(id):LIKED.add(id);toast(LIKED.has(id)?'Added to wishlist':'Removed from wishlist','star');render()}
 function share(ev_){ev_.stopPropagation();toast('Link copied to clipboard','copy')}
 const HEART='<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>';
 const SHARE='<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>';
-const icoBtns=id=>`<div class="ico-btns"><button class="${LIKED.has(id)?'liked':''}" onclick="like(${id},event)" title="Wishlist"><svg class="svg" style="width:22px;height:22px" viewBox="0 0 24 24">${HEART}</svg></button><button onclick="share(event)" title="Share"><svg class="svg" style="width:20px;height:20px" viewBox="0 0 24 24">${SHARE}</svg></button></div>`;
+const icoBtns=id=>`<div class="ico-btns"><button onclick="share(event)" title="Share"><svg class="svg" style="width:20px;height:20px" viewBox="0 0 24 24">${SHARE}</svg></button></div>`;
 const audPills=e=>`${e.grades?pill(`Gr ${e.grades[0]} – ${e.grades[1]}`,'blue'):pill('All ages','blue')}${e.aud.map(a=>pill(a,a==='Parents'?'pink':a==='Students'?'violet':'')).join('')}`;
 const unitOf=e=>e.aud.includes('Students')?'per student':'per person';
 
@@ -919,11 +917,11 @@ function vEvent(id){
  const consumer=['parent','student','guest'].includes(S.role);const left=ven?ven[2]:e.left;const minP=Math.min(...T.map(t=>t.p));
  const eb=e.disc.includes('Early-bird 10%');
  const cta=()=>{const dis='';
-  if(S.role==='coach')return `<button class="btn btn-o btn-lg" style="flex:1" onclick="like(${e.id},event)">Interested</button><button class="btn btn-p btn-lg" style="flex:1" ${dis} onclick="if(venueFirst(${e.id}))go('#/bulk/${e.id}')">Register students</button>`;
+  if(S.role==='coach')return `<button class="btn btn-p btn-lg w100" ${dis} onclick="if(venueFirst(${e.id}))go('#/bulk/${e.id}')">Register students</button>`;
   if(S.role==='partner')return `<button class="btn btn-p btn-lg w100" ${dis} onclick="if(venueFirst(${e.id}))go('#/bulk/${e.id}')">Register a group</button>`;
   if(S.role==='admin')return `<button class="btn btn-p btn-lg w100" onclick="S.createStep=0;go('#/admin/create')">Edit event</button>`;
   if(!consumer)return `<div class="alert info small w100">${ic('alert')}Registration is made from a Parent or Student account.</div>`;
-  return `<button class="btn ${LIKED.has(e.id)?'btn-p':'btn-o'} btn-lg" style="flex:1;${LIKED.has(e.id)?'':'border-color:var(--primary);color:var(--primary)'}" onclick="like(${e.id},event)">${LIKED.has(e.id)?'✓ Interested':'Interested'}</button><button class="btn btn-p btn-lg" style="flex:1" ${dis} onclick="if(venueFirst(${e.id}))${S.role==='guest'?`needLogin('startReg(${e.id})')`:`startReg(${e.id})`}">${left===0&&ven?'Join waitlist':'Register'}</button>`;
+  return `<button class="btn btn-p btn-lg w100" ${dis} onclick="if(venueFirst(${e.id}))${S.role==='guest'?`needLogin('startReg(${e.id})')`:`startReg(${e.id})`}">${left===0&&ven?'Join waitlist':'Register'}</button>`;
  };
  const tile=(i,t,tone)=>`<div class="tile"><span class="ti ${tone||''}">${ic(i,15)}</span><span>${t}</span></div>`;
  const prow=(i,t,sub,k)=>`<div class="prow" onclick="${k==='pdf'?`toast('Programme brochure (PDF) downloaded','download')`:`pdpModal(${e.id},'${k}')`}"><span class="pi">${ic(i,20)}</span><div style="flex:1;min-width:0"><b>${t}</b><div class="small muted">${sub}</div></div><span class="pv">${k==='pdf'?'Download':'View'}</span></div>`;
@@ -969,11 +967,7 @@ function vEvent(id){
    ${e.mode!=='Online'?`<div>${ic('map')}<span>Address: ${ven[1]}<br><a class="small" onclick="toast('Opening maps…','map')">Get directions ↗</a></span></div>`:''}`:''}
   </div>
   <div class="divider"></div>
-  <div class="row" style="align-items:baseline;gap:8px">${minP?`<span class="price" style="font-size:24px">${inr(eb?Math.round(minP*.9):minP)}</span>${eb?`<s class="small muted">${inr(minP)}</s>`:''}<span class="small">onwards</span>`:`<span class="price" style="font-size:24px">Free</span><span class="small">registration required</span>`}</div>
-  ${e.disc.length?`<div class="small mt8" style="color:var(--green)">${eb?'Early Bird 10% off till '+e.deadline:e.disc.join(' · ')}</div>`:''}
-  <div class="row mt16" style="gap:10px">${cta()}</div>
-  <p class="small muted mt12">${!ven?'':left===0?'All seats are booked at this venue. Register to join the waitlist.':e.fee?`Includes ${(INCL[e.cat]||INCL.def)[0].toLowerCase()}.`:'Free event — registration confirms your seat.'}</p>
-  <p class="small muted mt8">Registration is made from a Parent or Student account.</p>
+  <div class="row between" style="gap:16px;align-items:center"><div class="row" style="align-items:baseline;gap:8px;flex-wrap:wrap">${minP?`<span class="price" style="font-size:24px">${inr(eb?Math.round(minP*.9):minP)}</span>${eb?`<s class="small muted">${inr(minP)}</s>`:''}`:`<span class="price" style="font-size:24px">Free</span>`}</div><div style="flex:0 0 52%;display:flex">${cta()}</div></div>
  </div></aside></div>`);
 }
 function purpose(e){return {Competition:'Build sporting excellence, teamwork and resilience through fair, certified inter-school competition.',Seminar:'Equip parents with practical tools to support their child’s digital wellbeing.',Festival:'Celebrate culture and creativity while bringing families and the community together.',Showcase:'Give students a stage to present their learning and receive expert feedback.',Webinar:'Help parents and coaches plan nutrition that supports young athletes’ growth and performance.','Open House':'Help prospective families experience the campus and make informed admission decisions.','Community Service':'Instil civic responsibility and environmental awareness through hands-on action.',Fundraiser:'Raise funds for student scholarships while promoting fitness.','Engagement Activity':'Strengthen the parent community through wellness and connection.'}[e.cat]}
