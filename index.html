@@ -46,6 +46,19 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .hnav{display:flex;align-items:center;gap:26px;margin-left:auto;height:100%}
 .hnav>a,.hnav>.dd>button{color:#3F444C;cursor:pointer;font-weight:400;font-size:16px;height:72px;display:flex;align-items:center;gap:4px;border:0;background:none;border-bottom:2px solid transparent;padding:0;white-space:nowrap}
 .hnav>a:hover,.hnav>.dd>button:hover{color:var(--text)}
+.hicon{position:relative;border:0;background:none;color:#1d2433;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;padding:0}.hicon:hover{color:var(--primary)}
+.hbadge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:999px;background:#2563EB;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;border:2px solid #F8F9FB;padding:0 4px}
+.hnav>.dd>.havatar{width:44px;height:44px;border-radius:10px;border:0;background:#E6E8FD;color:#3346C9;justify-content:center;font:inherit;font-size:17px;font-weight:600;cursor:pointer;margin-left:6px}.hnav>.dd>.havatar:hover{background:#DADDFB;color:#3346C9}
+.dr-bg{position:fixed;inset:0;background:rgba(15,20,40,.45);z-index:90}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;z-index:91;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18);animation:drin .22s ease}
+@keyframes drin{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border)}.dr-h h2{font-size:22px;font-weight:500}
+.dr-b{flex:1;overflow:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px}
+.dr-it{display:flex;gap:14px;border:1px solid var(--border);border-radius:12px;padding:14px}.dr-th{width:64px;height:64px;border-radius:8px;overflow:hidden;flex:none}.dr-th>*{height:100%}
+.dr-t{font-weight:500;font-size:15px;display:block;margin-top:2px}.mt4{margin-top:4px}
+.dr-pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.dr-pr b{font-size:17px;font-weight:600}.dr-pr s{color:var(--muted);font-size:13px}
+.dr-ic{border:0;background:none;cursor:pointer;color:var(--primary);padding:2px;display:grid;place-items:center}
+.dr-f{border-top:1px solid var(--border);padding:16px 24px 20px}
 .hlogin{background:#3B63DD;color:#fff;border:0;border-radius:10px;height:44px;padding:0 18px;font:inherit;font-size:15.5px;font-weight:500;cursor:pointer}.hlogin:hover{background:#2F55CF}
 .hnav>a.on,.hnav>.dd>button.on{color:var(--primary);border-bottom-color:var(--primary)}
 .dd{position:relative;height:100%;display:flex;align-items:center}
@@ -560,7 +573,7 @@ star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.8
 trend:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
 shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
 book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
-edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+trash:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
 brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
 msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
 home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
@@ -623,7 +636,7 @@ const S={
  f:{q:'',cat:[],theme:[],mode:[],aud:[],grade:'',city:'',price:'',avail:'',quick:'',from:'',to:''},
  sort:'date',
  docs:{k1:false}, // medical cert uploaded?
- reg:null,
+ reg:null, cart:null, wish:null, drawer:null, cartPay:false,
  myRegs:[
   {id:'R-24817',ev:2,who:['Neha Sharma'],status:'Confirmed',tickets:'1 × Parent (Free)',amt:0,txn:null},
   {id:'R-24790',ev:9,who:['Myra Sharma'],status:'Confirmed',tickets:'1 × Student',amt:300,txn:'TXN8823410019',seat:'Row D · Seat 14'},
@@ -710,10 +723,34 @@ const unitOf=e=>e.aud.includes('Students')?'per student':'per person';
 
 function crumbs(arr){return `<div class="crumbs">${arr.map((c,i)=>i===arr.length-1?`<b>${c[0]}</b>`:`<a onclick="${c[1][0]==='!'?c[1].slice(1):"go('"+c[1]+"')"}">${c[0]}</a><span>→</span>`).join('')}</div>`}
 const BACK=r=>r==='admin'||r==='volunteer';
+const CART_I='<svg class="svg" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M10 11h7"/></svg>';
+const HEART_I='<svg class="svg" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.8 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.2 0 5.3 3.1 4.2 6.2C19.5 15.4 12 20 12 20z"/></svg>';
+const clone=o=>JSON.parse(JSON.stringify(o));
+function cartItem(snap){const keep=S.reg;S.reg=snap;const c=calc();const sub=c.L.reduce((a,l)=>a+l[1],0);const who=people().filter(p=>snap.sel.includes(p.id)).map(p=>p.name);S.reg=keep;
+ return {id:'C'+Date.now()+Math.floor(Math.random()*999),snap,amt:c.total,orig:sub>c.total?sub:0,who}}
+function seedCart(){if(S.cart||S.role==='guest')return;S.cart=[];S.wish=[];const paid=EVENTS.filter(e=>e.fee);
+ for(const e of paid.slice(1)){if(S.cart.length>=2)break;const r=newReg(e.id);const keep=S.reg;S.reg=r;const p=people()[0];S.reg=keep;if(p){r.sel=[p.id];const it=cartItem(r);if(it.amt>0)S.cart.push(it)}}
+ S.wish=EVENTS.slice(3,6).map(e=>e.id)}
+function addToCart(){const r=S.reg;const it=cartItem(clone(r));S.cart.push(it);const id=r.ev;S.reg=null;S.drawer='cart';go('#/event/'+id);toast('Added to cart','check')}
+function cartRemove(id){S.cart=S.cart.filter(x=>x.id!==id);render()}
+function cartEdit(id){const it=S.cart.find(x=>x.id===id);S.cart=S.cart.filter(x=>x.id!==id);S.reg=clone(it.snap);S.drawer=null;go('#/register')}
+function cartCheckout(){if(!S.cart.length)return;S.cartPay=true;S.reg=clone(S.cart[0].snap);S.drawer=null;render();payMethod()}
+function payTotal(){return S.cartPay?S.cart.reduce((a,x)=>a+x.amt,0):calc().total}
+function drawerHTML(){if(!S.drawer)return '';const isCart=S.drawer==='cart';
+ const body=isCart?(S.cart.length?S.cart.map(it=>{const e=ev(it.snap.ev);const V=venuesOf(e)[it.snap.venue||0]||venuesOf(e)[0];
+   return `<div class="dr-it"><div class="dr-th">${poster(e,'sm')}</div><div style="flex:1;min-width:0"><div class="tiny muted">${e.cat}</div><b class="dr-t">${e.title}</b><div class="small muted mt4">${it.who.join(', ')||'—'}</div><div class="small muted">${V[0]} · ${e.date}</div></div>
+    <div class="dr-pr"><b>${it.amt?inr(it.amt):'Free'}</b>${it.orig?`<s>${inr(it.orig)}</s>`:''}<div class="row" style="gap:12px;margin-top:10px"><button class="dr-ic" title="Edit" onclick="cartEdit('${it.id}')">${ic('edit',18)}</button><button class="dr-ic" title="Remove" onclick="cartRemove('${it.id}')">${ic('trash',18)}</button></div></div></div>`}).join('')
+   :`<div class="dashed" style="padding:32px;text-align:center">${CART_I}<p class="mt8"><b style="font-weight:500">Your cart is empty</b></p><p class="small muted mt4"><a onclick="S.drawer=null;pickCat('')">Explore events</a></p></div>`)
+  :(S.wish.length?S.wish.map(id=>{const e=ev(id);return `<div class="dr-it"><div class="dr-th">${poster(e,'sm')}</div><div style="flex:1;min-width:0"><div class="tiny muted">${e.cat}</div><b class="dr-t">${e.title}</b><div class="small muted mt4">${e.date} · ${e.fee?inr(e.fee)+' onwards':'Free'}</div></div>
+    <div class="dr-pr"><button class="btn btn-o btn-sm" onclick="S.drawer=null;go('#/event/${id}')">View event</button><button class="dr-ic" style="margin-top:10px" title="Remove from wishlist" onclick="S.wish=S.wish.filter(x=>x!==${id});render()">${ic('trash',18)}</button></div></div>`}).join('')
+   :`<div class="dashed" style="padding:32px;text-align:center">${HEART_I}<p class="mt8"><b style="font-weight:500">Your wishlist is empty</b></p></div>`);
+ const tot=S.cart.reduce((a,x)=>a+x.amt,0);
+ return `<div class="dr-bg" onclick="S.drawer=null;render()"></div><aside class="drawer" onclick="event.stopPropagation()"><div class="dr-h"><h2>${isCart?'Cart':'Wishlist'} <span class="muted" style="font-size:15px;font-weight:400">(${String((isCart?S.cart:S.wish).length).padStart(2,'0')})</span></h2><button class="dr-ic" style="font-size:22px" onclick="S.drawer=null;render()">×</button></div>
+  <div class="dr-b">${body}</div>${isCart&&S.cart.length?`<div class="dr-f"><div class="row between"><span class="muted">${S.cart.length} item${S.cart.length>1?'s':''} · Total</span><b style="font-size:20px;font-weight:600">${inr(tot)}</b></div><button class="btn btn-p w100 btn-lg mt12" onclick="cartCheckout()">Checkout</button></div>`:''}</aside>`}
 const HS_TERMS=['Student Hackathon','Summer Camp','Chess Championship','Athletics Meet','Art Workshop','Science Olympiad'];let HS_I=0;
 setInterval(()=>{HS_I++;const b=document.getElementById('hs-term');if(b){const n=b.cloneNode();n.textContent=HS_TERMS[HS_I%HS_TERMS.length];b.replaceWith(n)}},2600);
 function hdr(){
- const r=ROLES[S.role];const h=location.hash||'';const back=BACK(S.role);
+ seedCart();const r=ROLES[S.role];const h=location.hash||'';const back=BACK(S.role);
  const links=NAV[S.role].filter(([,u])=>u!=='#/events'&&u!=='#/notifications');
  const onEv=h.startsWith('#/events')||h.startsWith('#/event/')||h.startsWith('#/register');
  const ext=n=>`toast('${n} opens in its own programme module','chev')`;
@@ -734,7 +771,7 @@ function hdr(){
   ${plain('EMBARK','Embark on a journey of discovery with our immersive learning experiences.')}
   ${plain('Junior Model UN Conference','A Young Diplomat Programme')}
   </div></div>`:'';
- const um=S.um?`<div class="menu" onclick="event.stopPropagation()">
+ const um=S.um?`<div class="menu" onclick="event.stopPropagation()"><div style="padding:8px 10px 6px"><b style="font-weight:500">${r.name}</b><div class="tiny muted">${r.label}</div></div><hr>
   <a onclick="go('#/profile')">${ic('user')}Profile</a>
   ${links.map(([l,u,i])=>`<a onclick="go('${u}')">${ic(i)}${l}</a>`).join('')}
   ${!back?`<a onclick="go('#/notifications')">${ic('bell')}Notifications</a>`:''}
@@ -747,9 +784,9 @@ function hdr(){
    <div class="dd hide-sm"><button class="${onEv?'on':''}" onclick="event.stopPropagation();S.um=false;S.mega=!S.mega;render()">All Programmes <svg class="svg" style="width:14px;transform:rotate(${S.mega?180:0}deg)" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>${mega}</div>
    ${back?'':`<a class="hide-sm" onclick="toast('About Us opens on the main OSE Hub site','chev')">About Us</a><a class="hide-sm" onclick="toast('Gallery opens on the main OSE Hub site','chev')">Gallery</a>`}
    ${back?'':`<a onclick="toast('Enquiry form opened','msg')">Enquire Now</a>`}
-   ${S.role==='guest'?`<button class="hlogin" onclick="event.stopPropagation();openLogin()">Login</button>`:`${back?'':`<button class="bellbtn" onclick="go('#/notifications')" title="Notifications">${ic('bell')}<span class="dot"></span></button>`}
-   <div class="dd"><button class="uchip" onclick="event.stopPropagation();S.mega=false;S.um=!S.um;render()"><span class="av">${r.ini}</span><span class="nm">${r.name}</span><svg class="svg" style="width:14px" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>${um}</div>`}
-  </nav></div></header>`;
+   ${S.role==='guest'?`<button class="hlogin" onclick="event.stopPropagation();openLogin()">Login</button>`:`${back?'':`<button class="hicon" title="Cart" onclick="event.stopPropagation();S.um=false;S.drawer='cart';render()">${CART_I}${S.cart&&S.cart.length?`<span class="hbadge">${S.cart.length}</span>`:''}</button><button class="hicon" title="Wishlist" onclick="event.stopPropagation();S.um=false;S.drawer='wish';render()">${HEART_I}</button>`}
+   <div class="dd"><button class="havatar" title="${r.name}" onclick="event.stopPropagation();S.mega=false;S.um=!S.um;render()">${r.name[0]}</button>${um}</div>`}
+  </nav></div></header>${drawerHTML()}`;
 }
 function footer(){return `<footer class="foot"><div class="cols"><div><span class="logo">OS<i>E</i><small>HUB</small></span><p class="mt12" style="max-width:320px;font-size:13.5px">Events, competitions and engagement programmes for students, parents and schools across India.</p><p class="mt12 small">support@osehub.com · +91 22 4000 1234</p></div>
  <div><h4>Events</h4>${['Competitions','Showcases','Seminars & Webinars','Festivals'].map(x=>`<a onclick="go('#/events')">${x}</a>`).join('')}</div>
@@ -769,7 +806,7 @@ function shell(crumb,body){
  return `${hdr()}<main class="wrap-c page">${body}</main>${footer()}${dock()}`;
 }
 function setRole(r){S.role=r;S.reg=null;S.mega=S.um=false;go(HOME[r]);render()}
-function logout(){S.um=false;setRole('guest');toast('Logged out','back')}
+function logout(){S.um=false;S.cart=null;S.wish=null;S.drawer=null;setRole('guest');toast('Logged out','back')}
 function hsearch(v){S.f.q=v;clearTimeout(window._qt);window._qt=setTimeout(()=>{if(!location.hash.startsWith('#/events'))go('#/events');else render();setTimeout(()=>{const i=$('#hq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},0)},250)}
 function pickCat(c){S.f.cat=c?[c]:[];S.mega=false;if(location.hash==='#/events')render();else go('#/events')}
 window.addEventListener('click',()=>{if(S.mega||S.um){S.mega=S.um=false;render()}});
@@ -1057,7 +1094,8 @@ function passesFor(e,p){if(p.adult)return [['parent',e.aud.includes('Students')?
  return [['std','Standard pass',e.fee,'Participation + certificate'],['prem','Premium pass',e.fee+250,'Front-row seating + event kit']]}
 const specPrice=e=>e.aud.includes('Students')?Math.round(e.fee*.4):e.fee;
 const FAMILY_CAP=4;
-function startReg(id){S.reg={ev:id,venue:venueIx(id)||0,sel:S.role==='student'?['k1']:[],pass:{},spec:0,add:{},promo:'',promoOk:null,info:{},acc:{},em:{name:'Rohit Sharma',rel:'Father',ph:'+91 98200 12345'},cons:{tc:false,waiver:false,media:false},status:'Draft',result:null,pay:'UPI',gw:'Razorpay',conv:0};go('#/register')}
+function newReg(id){return {ev:id,venue:venueIx(id)||0,sel:S.role==='student'?['k1']:[],pass:{},spec:0,add:{},promo:'',promoOk:null,info:{},acc:{},em:{name:'Rohit Sharma',rel:'Father',ph:'+91 98200 12345'},cons:{tc:false,waiver:false,media:false},status:'Draft',result:null,pay:'UPI',gw:'Razorpay',conv:0}}
+function startReg(id){S.reg=newReg(id);go('#/register')}
 function resumeDraft(){const d=S.drafts[0];startReg(d.ev);S.reg.sel=['k1','k2'];render();toast('Draft restored – continue where you left off','file')}
 function people(){const r=S.reg,e=r?ev(r.ev):null;if(S.role==='student')return [KIDS[0]];const list=[];
  if(!e||e.aud.includes('Students')||e.aud.includes('Public'))list.push(...KIDS);
@@ -1181,7 +1219,7 @@ function vRegister(){
  <div class="regbar"><div class="in">${ps.length?`<button class="btn btn-g" onclick="saveDraft()">${ic('file',14)}Save as draft</button>`:''}<span style="flex:1"></span>
   <div class="tot" style="text-align:right"><div><b style="font-size:24px">${inr(shown)}</b>${strike?` <small style="text-decoration:line-through;display:inline">${inr(strike)}</small>`:''}</div><small>${hint}</small></div>
   ${wait?`<button class="btn btn-p btn-lg" ${ready?'':'disabled'} onclick="joinWait()">Join waitlist</button>`:S.role==='student'?`<button class="btn btn-p btn-lg" ${ready?'':'disabled'} onclick="studentSubmit()">Send to parent for payment</button>`:
-  `<button class="btn btn-o btn-lg" style="min-width:130px;border-color:var(--primary);color:var(--primary)" ${ready?'':'disabled'} onclick="S.reg.status='Submitted / Pending Payment';${c.total?'render();payMethod()':'upiDone()'}">${paid?'Pay Now':'Confirm registration'}</button>${paid?`<button class="btn btn-p btn-lg" style="min-width:130px" ${ready?'':'disabled'} onclick="toast('Added to cart','ticket')">Add To Cart</button>`:''}`}</div></div>`);
+  `<button class="btn btn-o btn-lg" style="min-width:130px;border-color:var(--primary);color:var(--primary)" ${ready?'':'disabled'} onclick="S.cartPay=false;S.reg.status='Submitted / Pending Payment';${c.total?'render();payMethod()':'upiDone()'}">${paid?'Pay Now':'Confirm registration'}</button>${paid?`<button class="btn btn-p btn-lg" style="min-width:130px" ${ready?'':'disabled'} onclick="addToCart()">Add To Cart</button>`:''}`}</div></div>`);
 }
 function applyPromo(){const v=$('#promo').value.trim().toUpperCase();S.reg.promo=v;S.reg.promoOk=['REF100','SIB15'].includes(v)?v:false;render()}
 function saveDraft(){draftEntry('Draft');toast('Saved as draft – resume from Home or My Bookings','file')}
@@ -1217,9 +1255,9 @@ function checkout(){RZ={m:'UPI',shown:false,sheet:null,menu:false,t:720,iv:null}
 function rzClose(){clearInterval(RZ.iv);closeModal()}
 function rzPick(m){RZ.m=m;RZ.menu=false;rzDraw()}
 function rzShowQR(){RZ.shown=true;RZ.sheet='fee';clearInterval(RZ.iv);RZ.iv=setInterval(()=>{RZ.t--;const el=document.getElementById('rz-t');if(!el){clearInterval(RZ.iv);return}if(RZ.t<=0){clearInterval(RZ.iv);RZ.shown=false;RZ.t=720;rzDraw();return}el.textContent=Math.floor(RZ.t/60)+':'+String(RZ.t%60).padStart(2,'0')},1000);rzDraw()}
-function rzPay(){RZ.sheet='confirm';rzDraw();setTimeout(()=>{if(RZ.sheet!=='confirm')return;clearInterval(RZ.iv);const r=S.reg;r.pay=RZ.m;r.conv=convFee(RZ.m,calc().total);r.txn='TXN'+(8823410000+Math.floor(Math.random()*99999));$('#modal').classList.remove('rzpm');upiDone()},2400)}
+function rzPay(){RZ.sheet='confirm';rzDraw();setTimeout(()=>{if(RZ.sheet!=='confirm')return;clearInterval(RZ.iv);const r=S.reg;r.pay=RZ.m;r.conv=S.cartPay?0:convFee(RZ.m,calc().total);r.txn='TXN'+(8823410000+Math.floor(Math.random()*99999));$('#modal').classList.remove('rzpm');upiDone()},2400)}
 function rzFail(){clearInterval(RZ.iv);$('#modal').classList.remove('rzpm');confirmPay(false)}
-function rzDraw(){const r=S.reg,c=calc(),gw=r.gw||'Razorpay';const fee=convFee(RZ.m,c.total);const ph=(typeof LG!=='undefined'&&LG.phone)||'8888888888';
+function rzDraw(){const r=S.reg,c={total:payTotal()},gw=r.gw||'Razorpay';const fee=convFee(RZ.m,c.total);const ph=(typeof LG!=='undefined'&&LG.phone)||'8888888888';
  const NAV=[['UPI',['#34A853','#5F259F','#E53935','#00BAF2']],['Cards',['#1A1F71','#EB001B','#0F4C81','#0099DF']],['Netbanking',['#E55B13','#FBB034','#F7A600','#27AE60']],['Wallet',['#5F259F','#0B5FFF','#E53935','#EF3E36']]];
  const t=Math.floor(RZ.t/60)+':'+String(RZ.t%60).padStart(2,'0');
  const pane=RZ.m==='UPI'?`<div class="row between"><span class="rz-ph">UPI QR</span>${RZ.shown?`<span class="rz-timer">${ic('clock',14)}<span id="rz-t">${t}</span></span>`:''}</div>
@@ -1266,12 +1304,12 @@ function upiPay(){const r=S.reg,e=ev(r.ev),c=calc();const n=people().filter(p=>r
   if(UPI.t<=0){clearInterval(UPI.iv);el.textContent='QR code expired. Close and pay again.';document.getElementById('upi-paid').disabled=true}else el.textContent='QR code valid for '+Math.floor(UPI.t/60)+':'+String(UPI.t%60).padStart(2,'0')},1000)}
 function upiDone(){clearInterval(UPI.iv);const r=S.reg,e=ev(r.ev);if(!UPI.ref)UPI.ref='OSE'+String(Date.now()).slice(-8);r.gw=r.gw||'Razorpay';
  $('#modal').innerHTML=`<div class="upi" style="padding-top:28px"><div class="upi-ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div>
- <h3 style="font-size:19px;line-height:1.4;margin-top:14px">Thank you for registering for the ${e.title}.</h3><p class="upi-sub">Your entry has been successfully submitted.</p>
+ <h3 style="font-size:19px;line-height:1.4;margin-top:14px">Thank you for registering for ${S.cartPay&&S.cart.length>1?'your '+S.cart.length+' events':'the '+e.title}.</h3><p class="upi-sub">Your entry has been successfully submitted.</p>
  <p class="upi-sub" style="margin-top:6px">For queries contact: <a href="mailto:events@osehub.in" style="text-decoration:underline">events@osehub.in | +91 98200 00000</a></p>
  <p class="upi-meta" style="margin-top:10px">Payment reference: ${UPI.ref}</p>
  <button class="btn btn-p" style="margin-top:16px;min-width:110px" id="upi-done" onclick="upiFinish()">Done</button></div>`;
  $('#modal').style.maxWidth='440px';$('#modalBg').classList.add('on');setTimeout(()=>{const d=document.getElementById('upi-done');if(d)d.focus()},30)}
-function upiFinish(){const r=S.reg;makeBookings('Confirmed',{txn:UPI.ref,gw:r.gw,pay:r.pay});UPI.ref='';closeModal();S.reg=null;go('#/my');setTimeout(()=>toast('Payment successful. Your bookings are confirmed.','check'),80)}
+function upiFinish(){const r=S.reg;if(S.cartPay){const refs=[];S.cart.forEach(it=>{S.reg=Object.assign(clone(it.snap),{gw:r.gw,pay:r.pay});makeBookings('Confirmed',{txn:UPI.ref,gw:r.gw,pay:r.pay});refs.push(...S.newRefs)});S.newRefs=refs;S.cart=[];S.cartPay=false}else makeBookings('Confirmed',{txn:UPI.ref,gw:r.gw,pay:r.pay});UPI.ref='';closeModal();S.reg=null;go('#/my');setTimeout(()=>toast('Payment successful. Your bookings are confirmed.','check'),80)}
 function payLink(){const r=S.reg,c=calc();const link='https://pay.osehub.com/l/'+(hash(r.ev+''+Date.now())%999999);
  modal('Payment Link',`<p class="muted">Share this link to pay ${inr(c.total)} for ${ev(r.ev).title}. The registration stays <b>Submitted (Pending Payment)</b> until it is paid.</p><div class="row mt16"><input class="inp" value="${link}" readonly><button class="btn btn-o" onclick="toast('Payment link copied','copy')">${ic('copy',14)}Copy</button></div>`,
  `<button class="btn btn-o" onclick="toast('Opening WhatsApp…','msg')">Share on WhatsApp</button><button class="btn btn-p" onclick="linkDone()">Done</button>`)}
