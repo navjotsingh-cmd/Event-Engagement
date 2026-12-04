@@ -362,13 +362,13 @@ details.acc ul{margin-top:6px}
 .sumline{display:flex;justify-content:space-between;padding:6px 0}
 .formsec{font-size:15px;font-weight:600;margin:4px 0 12px}
 .passgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.bkpage{display:grid;grid-template-columns:266px minmax(0,1fr);min-height:calc(100vh - 57px);background:#F7F8FA}
+.bkpage{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 57px);background:#F7F8FA}
 .bkside{background:#fff;border-right:1px solid var(--border);padding:44px 30px 36px;display:flex;flex-direction:column;gap:14px;position:sticky;top:57px;height:calc(100vh - 57px)}
-.bkside a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;color:var(--text);font-size:19px;cursor:pointer}.bkside a:hover{background:var(--primary-50)}.bkside a.on{background:#26357A;color:#fff;font-size:20px}
+.bkside a{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:12px;color:var(--text);font-size:17px;cursor:pointer}.bkside a:hover{background:var(--primary-50)}.bkside a.on{background:#26357A;color:#fff;font-size:17px}
 .bkcontent{padding:40px 44px 64px}
-.bkmain{background:#fff;border:1px solid var(--border);border-radius:20px;padding:34px 30px}
+.bkmain{max-width:1160px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:20px;padding:34px 30px}
 .bkps{display:flex;gap:20px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.bkps::-webkit-scrollbar{display:none}
-.bkp{flex:0 0 375px;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px 12px;cursor:pointer;background:#fff}
+.bkp{flex:0 0 300px;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px 12px;cursor:pointer;background:#fff}
 .bkp.on{border:2px solid #26357A}.bkp .rd{width:22px;height:22px;border:1.5px solid #6B7080;border-radius:50%;flex:none;margin-top:2px;display:grid;place-items:center}.bkp.on .rd{border-color:var(--primary)}.bkp.on .rd::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--primary)}
 .bkp .avatar{width:46px;height:46px;font-size:16px;background:#F1F2F5;color:#4A5064;flex:none;font-weight:500}.bkp b{font-weight:600;font-size:14px;display:block;margin-top:4px}
 .bkp-s{border-top:1px solid var(--border);margin-top:8px;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -376,7 +376,14 @@ details.acc ul{margin-top:6px}
 .tiny{font-size:13px}
 .bksort{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-size:16px;cursor:pointer;color:var(--text)}
 .bkc{border:1px solid var(--border);border-radius:16px;padding:16px 20px 18px;background:#fff;display:grid;grid-template-columns:1fr auto;grid-template-areas:"top top" "mid date" "act act";gap:8px 16px}
-.bkc.new{border-color:#9BD8B0;box-shadow:0 0 0 3px #E3F6EA}
+.upi{position:relative;text-align:center;padding:24px 26px 22px}.upi h3{font-size:20px;font-weight:500}.upi-x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--text)}
+.upi-sub{font-size:14px;color:var(--muted);margin-top:4px}.upi-amt{font-size:30px;font-weight:500;margin-top:10px}.upi-meta{font-size:13px;color:var(--muted);margin-top:6px}
+.upi-qr{display:inline-block;margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#fff}.upi-qr svg{display:block}
+.upi-id{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#F4F5F8;border-radius:8px;padding:6px 12px;font-size:14px}.upi-id a{cursor:pointer}
+.upi-apps{font-size:13px;color:var(--muted);margin-top:8px}
+.upi-btns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.upi-cancel{border:0;background:none;font:inherit;font-size:16px;cursor:pointer}.upi-paid{height:44px;font-size:16px}
+.upi-ok{width:56px;height:56px;border-radius:50%;background:#1E7B34;display:grid;place-items:center;margin:0 auto}
+.bkc.justbk{border-color:#9BD8B0;box-shadow:0 0 0 3px #E3F6EA}
 .bkc-top{grid-area:top;display:flex;gap:16px;align-items:flex-start}.bkc-thumb{width:87px;height:87px;border-radius:8px;overflow:hidden;flex:none}.bkc-thumb>*{height:100%}
 .bkc .tiny.muted{color:#3A4152;font-size:14px}.bkc-t{font-weight:400;font-size:20px;margin-top:8px}
 .bkc-pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:4px}.bkc-pr b{font-size:22px;font-weight:500}.bkc-pr s{color:var(--muted);font-size:18px}
@@ -1131,7 +1138,7 @@ function vRegister(){
  <div class="regbar"><div class="in">${ps.length?`<button class="btn btn-g" onclick="saveDraft()">${ic('file',14)}Save as draft</button>`:''}<span style="flex:1"></span>
   <div class="tot" style="text-align:right"><div><b style="font-size:24px">${inr(shown)}</b>${strike?` <small style="text-decoration:line-through;display:inline">${inr(strike)}</small>`:''}</div><small>${hint}</small></div>
   ${wait?`<button class="btn btn-p btn-lg" ${ready?'':'disabled'} onclick="joinWait()">Join waitlist</button>`:S.role==='student'?`<button class="btn btn-p btn-lg" ${ready?'':'disabled'} onclick="studentSubmit()">Send to parent for payment</button>`:
-  `<button class="btn btn-o btn-lg" style="min-width:130px;border-color:var(--primary);color:var(--primary)" ${ready?'':'disabled'} onclick="S.reg.status='Submitted / Pending Payment';${c.total?'render();payMethod()':'confirmPay(true)'}">${paid?'Pay Now':'Confirm registration'}</button>${paid?`<button class="btn btn-p btn-lg" style="min-width:130px" ${ready?'':'disabled'} onclick="toast('Added to cart','ticket')">Add To Cart</button>`:''}`}</div></div>`);
+  `<button class="btn btn-o btn-lg" style="min-width:130px;border-color:var(--primary);color:var(--primary)" ${ready?'':'disabled'} onclick="S.reg.status='Submitted / Pending Payment';${c.total?'render();upiPay()':'upiDone()'}">${paid?'Pay Now':'Confirm registration'}</button>${paid?`<button class="btn btn-p btn-lg" style="min-width:130px" ${ready?'':'disabled'} onclick="toast('Added to cart','ticket')">Add To Cart</button>`:''}`}</div></div>`);
 }
 function applyPromo(){const v=$('#promo').value.trim().toUpperCase();S.reg.promo=v;S.reg.promoOk=['REF100','SIB15'].includes(v)?v:false;render()}
 function saveDraft(){draftEntry('Draft');toast('Saved as draft – resume from Home or My Bookings','file')}
@@ -1178,6 +1185,26 @@ function confirmPay(ok){modal('Confirming Payment',`<div style="text-align:cente
  setTimeout(()=>{closeModal();const r=S.reg;r.txn='TXN'+(8823410000+Math.floor(Math.random()*99999));
   if(ok){makeBookings('Confirmed',{txn:r.txn,gw:r.gw,pay:r.pay});S.reg=null;go('#/my');setTimeout(()=>toast('Payment successful. Confirmation sent to neha.sharma@example.com','check'),80)}
   else{r.result='fail';r.status='Submitted / Pending Payment';draftEntry('Payment');render();scrollTo(0,0)}},1200)}
+let UPI={t:600,iv:null,ref:''};
+function upiPay(){const r=S.reg,e=ev(r.ev),c=calc();const n=people().filter(p=>r.sel.includes(p.id)).length;UPI.ref='OSE'+String(Date.now()).slice(-8);UPI.t=600;clearInterval(UPI.iv);
+ $('#modal').innerHTML=`<div class="upi"><button class="upi-x" onclick="clearInterval(UPI.iv);closeModal()" aria-label="Close">×</button>
+ <h3>Pay with UPI</h3><p class="upi-sub">Scan the QR code with any UPI app to pay</p><div class="upi-amt">${inr(c.total)}</div>
+ <p class="upi-meta">${e.title} · ${n} ${n===1?'entry':'entries'} · Ref ${UPI.ref}</p>
+ <div class="upi-qr">${qr(UPI.ref,190)}</div>
+ <div class="upi-id">UPI ID: <b>osehub@icici</b><a onclick="this.textContent='Copied';toast('UPI ID copied','copy')">Copy</a></div>
+ <p class="upi-apps">Google Pay · PhonePe · Paytm · BHIM · any bank UPI app</p><p class="upi-apps" id="upi-t">QR code valid for 10:00</p>
+ <div class="upi-btns"><button class="upi-cancel" onclick="clearInterval(UPI.iv);closeModal()">Cancel</button><button class="btn btn-p upi-paid" id="upi-paid" onclick="upiDone()">I've paid</button></div></div>`;
+ $('#modal').style.maxWidth='440px';$('#modalBg').classList.add('on');
+ UPI.iv=setInterval(()=>{UPI.t--;const el=document.getElementById('upi-t');if(!el){clearInterval(UPI.iv);return}
+  if(UPI.t<=0){clearInterval(UPI.iv);el.textContent='QR code expired. Close and pay again.';document.getElementById('upi-paid').disabled=true}else el.textContent='QR code valid for '+Math.floor(UPI.t/60)+':'+String(UPI.t%60).padStart(2,'0')},1000)}
+function upiDone(){clearInterval(UPI.iv);const r=S.reg,e=ev(r.ev);if(!UPI.ref)UPI.ref='OSE'+String(Date.now()).slice(-8);r.gw='UPI';r.pay='UPI';
+ $('#modal').innerHTML=`<div class="upi" style="padding-top:28px"><div class="upi-ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div>
+ <h3 style="font-size:19px;line-height:1.4;margin-top:14px">Thank you for registering for the ${e.title}.</h3><p class="upi-sub">Your entry has been successfully submitted.</p>
+ <p class="upi-sub" style="margin-top:6px">For queries contact: <a href="mailto:events@osehub.in" style="text-decoration:underline">events@osehub.in | +91 98200 00000</a></p>
+ <p class="upi-meta" style="margin-top:10px">Payment reference: ${UPI.ref}</p>
+ <button class="btn btn-p" style="margin-top:16px;min-width:110px" id="upi-done" onclick="upiFinish()">Done</button></div>`;
+ $('#modal').style.maxWidth='440px';$('#modalBg').classList.add('on');setTimeout(()=>{const d=document.getElementById('upi-done');if(d)d.focus()},30)}
+function upiFinish(){const r=S.reg;makeBookings('Confirmed',{txn:UPI.ref,gw:'UPI',pay:'UPI'});UPI.ref='';closeModal();S.reg=null;go('#/my');setTimeout(()=>toast('Payment successful. Your bookings are confirmed.','check'),80)}
 function payLink(){const r=S.reg,c=calc();const link='https://pay.osehub.com/l/'+(hash(r.ev+''+Date.now())%999999);
  modal('Payment Link',`<p class="muted">Share this link to pay ${inr(c.total)} for ${ev(r.ev).title}. The registration stays <b>Submitted (Pending Payment)</b> until it is paid.</p><div class="row mt16"><input class="inp" value="${link}" readonly><button class="btn btn-o" onclick="toast('Payment link copied','copy')">${ic('copy',14)}Copy</button></div>`,
  `<button class="btn btn-o" onclick="toast('Opening WhatsApp…','msg')">Share on WhatsApp</button><button class="btn btn-p" onclick="linkDone()">Done</button>`)}
@@ -1248,7 +1275,7 @@ function vMy(){
  const pcard=p=>{const on=p.id===S.bkP;const sch=p.adult?'Parent / guardian':(p.school||'VIBGYOR High, Andheri');
   return `<label class="bkp ${on?'on':''}" onclick="S.bkP='${p.id}';render()"><span class="rd"></span><span class="avatar">${p.ini}</span><div style="min-width:0;flex:1"><b>${p.name}</b><div class="tiny muted">${p.adult?'Parent':'Grade '+p.grade}</div><div class="bkp-s tiny">${sch}</div></div></label>`};
  const card=({r,e})=>{let [per,orig]=bkPrice(r,e);if(r.orig&&r.orig>per)orig=r.orig;const V=venuesOf(e)[r.venue||0]||venuesOf(e)[0];const isNew=(S.newRefs||[]).includes(r.id);const tee=r.tee&&r.tee[me.name];const live=['Confirmed','Rescheduled'].includes(r.status);
-  return `<div class="bkc ${isNew?'new':''}"><div class="bkc-top"><div class="bkc-thumb">${poster(e,'sm')}</div><div style="flex:1;min-width:0"><div class="tiny muted">${e.cat}</div><h3 class="bkc-t">${e.title}</h3>${(r.status!=='Confirmed'||isNew)?`<div class="row mt8" style="gap:6px">${isNew&&r.status==='Confirmed'?pill(ic('check',11)+' Just booked','green'):''}${r.status!=='Confirmed'?pill(r.status,statusPill(r.status)):''}</div>`:''}</div>
+  return `<div class="bkc ${isNew?'justbk':''}"><div class="bkc-top"><div class="bkc-thumb">${poster(e,'sm')}</div><div style="flex:1;min-width:0"><div class="tiny muted">${e.cat}</div><h3 class="bkc-t">${e.title}</h3>${(r.status!=='Confirmed'||isNew)?`<div class="row mt8" style="gap:6px">${isNew&&r.status==='Confirmed'?pill(ic('check',11)+' Just booked','green'):''}${r.status!=='Confirmed'?pill(r.status,statusPill(r.status)):''}</div>`:''}</div>
    <div class="bkc-pr">${per?`<b>${inr(per)}</b>${orig?`<s>${inr(orig)}</s>`:''}`:'<b>Free</b>'}</div></div>
    <div class="bkc-mid"><div class="small">${me.name}</div><div class="tiny muted">${V[0]}</div><div class="tiny muted">${e.date} · ${e.time}</div>${tee?`<div class="tiny muted">T-Shirt: ${tee}</div>`:''}${r.status==='Rescheduled'?`<div class="tiny" style="color:var(--violet)">Rescheduled to ${r.newDate}</div>`:''}<span style="flex:1"></span></div>
    <div class="bkc-date small">Booking Date : ${r.date||'22 Nov 2026'}</div>
