@@ -58,6 +58,24 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .dr-t{font-weight:500;font-size:15px;display:block;margin-top:2px}.mt4{margin-top:4px}
 .dr-pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.dr-pr b{font-size:17px;font-weight:600}.dr-pr s{color:var(--muted);font-size:13px}
 .dr-ic{border:0;background:none;cursor:pointer;color:var(--primary);padding:2px;display:grid;place-items:center}
+.cartdr{width:min(740px,100vw)}
+.cd-h{display:flex;align-items:center;gap:22px;padding:20px 20px 16px;margin:0 0 0;border-bottom:2px solid #E6E8EC;margin:0 0 0}.cd-h h2{font-size:26px;font-weight:500;flex:1}.cd-h h2 span{font-size:15px;color:#4A4F57;font-weight:400;margin-left:4px}
+.cd-clear{color:#8A8F99;font-size:14px;cursor:pointer}.cd-clear.off{pointer-events:none;opacity:.5}
+.cd-sel{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:15.5px}
+.cchk-b{display:flex;align-items:center;gap:12px;border:0;background:none;font:inherit;font-size:17px;cursor:pointer;color:#1d2433;padding:0}
+.cchk{width:22px;height:22px;border-radius:5px;border:2px solid #9AA0AB;display:grid;place-items:center;flex:none;background:#fff}.cchk.on{background:#1F6FEB;border-color:#1F6FEB}
+.cd-b{flex:1;overflow:auto;padding:2px 20px 16px;display:flex;flex-direction:column;gap:16px}
+.ci{display:flex;gap:16px;align-items:center;border:1px solid #E3E5EA;border-radius:14px;padding:20px 20px 20px 24px}
+.ci-th{width:110px;height:110px;border-radius:12px;overflow:hidden;flex:none;align-self:flex-start}.ci-th>*{height:100%}
+.ci-m{flex:1;min-width:0;align-self:flex-start;display:flex;flex-direction:column;gap:6px}.ci-m b{font-size:19px;font-weight:600}.ci-ev{color:#5A6072;font-size:16.5px}
+.ci-r{display:flex;align-items:center;gap:8px;color:#3A4152;font-size:15.5px}.ci-r .svg{color:#6B7080}
+.ci-p{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;text-align:right}.ci-p b{font-size:19px;font-weight:600}.ci-p s{color:#8A8F99;font-size:16px}
+.ci-a{display:flex;gap:14px;margin-top:auto;padding-top:14px}
+.cd-f{border-top:2px solid #E6E8EC;padding:18px 20px 20px;margin-top:0}
+.cd-bk{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #EEF0F3}
+.cd-tot{display:flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:18px;font-weight:600;cursor:pointer;color:#1d2433;padding:0}.cd-amt{font-size:22px;font-weight:600}
+.cd-go{width:100%;height:46px;border:0;border-radius:999px;background:#3B63DD;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;margin-top:16px}.cd-go:hover{background:#2F55CF}.cd-go:disabled{background:#B9C5EE;cursor:not-allowed}
+@media(max-width:640px){.ci{flex-wrap:wrap;padding:14px}.ci-th{width:72px;height:72px}.ci-p{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.ci-a{margin-top:0;padding-top:0}}
 .dr-f{border-top:1px solid var(--border);padding:16px 24px 20px}
 .hlogin{background:#3B63DD;color:#fff;border:0;border-radius:10px;height:44px;padding:0 18px;font:inherit;font-size:15.5px;font-weight:500;cursor:pointer}.hlogin:hover{background:#2F55CF}
 .hnav>a.on,.hnav>.dd>button.on{color:var(--primary);border-bottom-color:var(--primary)}
@@ -734,9 +752,27 @@ function seedCart(){if(S.cart||S.role==='guest')return;S.cart=[];S.wish=[];const
 function addToCart(){const r=S.reg;const it=cartItem(clone(r));S.cart.push(it);const id=r.ev;S.reg=null;S.drawer='cart';go('#/event/'+id);toast('Added to cart','check')}
 function cartRemove(id){S.cart=S.cart.filter(x=>x.id!==id);render()}
 function cartEdit(id){const it=S.cart.find(x=>x.id===id);S.cart=S.cart.filter(x=>x.id!==id);S.reg=clone(it.snap);S.drawer=null;go('#/register')}
-function cartCheckout(){if(!S.cart.length)return;S.cartPay=true;S.reg=clone(S.cart[0].snap);S.drawer=null;render();payMethod()}
-function payTotal(){return S.cartPay?S.cart.reduce((a,x)=>a+x.amt,0):calc().total}
-function drawerHTML(){if(!S.drawer)return '';const isCart=S.drawer==='cart';
+function cartCheckout(){const sel=cartSel();if(!sel.length)return;S.cartPay=true;S.reg=clone(sel[0].snap);S.drawer=null;render();payMethod()}
+function payTotal(){return S.cartPay?cartSel().reduce((a,x)=>a+x.amt,0):calc().total}
+const cartSel=()=>(S.cart||[]).filter(x=>x.sel!==false);
+const CHK=on=>`<span class="cchk ${on?'on':''}">${on?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3.2"><path d="m5 12 5 5 9-10"/></svg>':''}</span>`;
+function cartToggle(id){const it=S.cart.find(x=>x.id===id);it.sel=it.sel===false;render()}
+function cartAll(){const all=cartSel().length===S.cart.length;S.cart.forEach(x=>x.sel=!all);render()}
+function cartClear(){if(!S.cart.length)return;S.cart=[];toast('Cart cleared','check');render()}
+function cartHTML(){const C=S.cart,sel=cartSel(),tot=sel.reduce((a,x)=>a+x.amt,0),orig=sel.reduce((a,x)=>a+(x.orig||x.amt),0);
+ const items=C.length?C.map(it=>{const e=ev(it.snap.ev);const V=venuesOf(e)[it.snap.venue||0]||venuesOf(e)[0];const on=it.sel!==false;
+  return `<div class="ci"><button class="cchk-b" aria-label="Select" onclick="cartToggle('${it.id}')">${CHK(on)}</button><div class="ci-th">${poster(e,'sm')}</div>
+   <div class="ci-m"><b>${it.who.join(', ')||'—'}</b><div class="ci-ev">${e.title}</div><div class="ci-r">${ic('clock',16)}${e.date}${e.time?' · '+e.time:''}</div><div class="ci-r">${ic('pin',16)}${V[0]}</div></div>
+   <div class="ci-p"><b>${it.amt?inr(it.amt):'Free'}</b>${it.orig?`<s>${inr(it.orig)}</s>`:''}<div class="ci-a"><button class="dr-ic" title="Edit" onclick="cartEdit('${it.id}')">${ic('edit',21)}</button><button class="dr-ic" style="color:#1d2433" title="Remove" onclick="cartRemove('${it.id}')">${ic('trash',21)}</button></div></div></div>`}).join('')
+  :`<div class="dashed" style="padding:32px;text-align:center">${CART_I}<p class="mt8"><b style="font-weight:500">Your cart is empty</b></p><p class="small muted mt4"><a onclick="S.drawer=null;pickCat('')">Explore events</a></p></div>`;
+ return `<div class="dr-bg" onclick="S.drawer=null;render()"></div><aside class="drawer cartdr" onclick="event.stopPropagation()">
+  <div class="cd-h"><h2>Cart <span>(${String(C.length).padStart(2,'0')})</span></h2><a class="cd-clear ${C.length?'':'off'}" onclick="cartClear()">Clear</a><button class="dr-ic" style="color:#1d2433" aria-label="Close" onclick="S.drawer=null;render()">${ic('x',22)}</button></div>
+  ${C.length?`<div class="cd-sel"><button class="cchk-b" onclick="cartAll()">${CHK(sel.length===C.length)}<span>Select all</span></button><span class="muted">${sel.length} of ${C.length} selected</span></div>`:''}
+  <div class="cd-b">${items}</div>
+  ${C.length?`<div class="cd-f">${S.cartTot?`<div class="cd-bk">${sel.map(x=>`<div class="row between small"><span>${x.who.join(', ')} · ${ev(x.snap.ev).title}</span><span>${inr(x.orig||x.amt)}</span></div>`).join('')}${orig>tot?`<div class="row between small" style="color:var(--green)"><span>Discounts</span><span>−${inr(orig-tot)}</span></div>`:''}</div>`:''}
+   <div class="row between"><button class="cd-tot" onclick="S.cartTot=!S.cartTot;render()">Total <svg class="svg" style="width:18px;height:18px;transform:rotate(${S.cartTot?180:0}deg)" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><b class="cd-amt">${inr(tot)}</b></div>
+   <button class="cd-go" ${sel.length?'':'disabled'} onclick="cartCheckout()">Checkout (${sel.length})</button></div>`:''}</aside>`}
+function drawerHTML(){if(!S.drawer)return '';if(S.drawer==='cart')return cartHTML();const isCart=S.drawer==='cart';
  const body=isCart?(S.cart.length?S.cart.map(it=>{const e=ev(it.snap.ev);const V=venuesOf(e)[it.snap.venue||0]||venuesOf(e)[0];
    return `<div class="dr-it"><div class="dr-th">${poster(e,'sm')}</div><div style="flex:1;min-width:0"><div class="tiny muted">${e.cat}</div><b class="dr-t">${e.title}</b><div class="small muted mt4">${it.who.join(', ')||'—'}</div><div class="small muted">${V[0]} · ${e.date}</div></div>
     <div class="dr-pr"><b>${it.amt?inr(it.amt):'Free'}</b>${it.orig?`<s>${inr(it.orig)}</s>`:''}<div class="row" style="gap:12px;margin-top:10px"><button class="dr-ic" title="Edit" onclick="cartEdit('${it.id}')">${ic('edit',18)}</button><button class="dr-ic" title="Remove" onclick="cartRemove('${it.id}')">${ic('trash',18)}</button></div></div></div>`}).join('')
@@ -1304,12 +1340,12 @@ function upiPay(){const r=S.reg,e=ev(r.ev),c=calc();const n=people().filter(p=>r
   if(UPI.t<=0){clearInterval(UPI.iv);el.textContent='QR code expired. Close and pay again.';document.getElementById('upi-paid').disabled=true}else el.textContent='QR code valid for '+Math.floor(UPI.t/60)+':'+String(UPI.t%60).padStart(2,'0')},1000)}
 function upiDone(){clearInterval(UPI.iv);const r=S.reg,e=ev(r.ev);if(!UPI.ref)UPI.ref='OSE'+String(Date.now()).slice(-8);r.gw=r.gw||'Razorpay';
  $('#modal').innerHTML=`<div class="upi" style="padding-top:28px"><div class="upi-ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div>
- <h3 style="font-size:19px;line-height:1.4;margin-top:14px">Thank you for registering for ${S.cartPay&&S.cart.length>1?'your '+S.cart.length+' events':'the '+e.title}.</h3><p class="upi-sub">Your entry has been successfully submitted.</p>
+ <h3 style="font-size:19px;line-height:1.4;margin-top:14px">Thank you for registering for ${S.cartPay&&cartSel().length>1?'your '+cartSel().length+' events':'the '+e.title}.</h3><p class="upi-sub">Your entry has been successfully submitted.</p>
  <p class="upi-sub" style="margin-top:6px">For queries contact: <a href="mailto:events@osehub.in" style="text-decoration:underline">events@osehub.in | +91 98200 00000</a></p>
  <p class="upi-meta" style="margin-top:10px">Payment reference: ${UPI.ref}</p>
  <button class="btn btn-p" style="margin-top:16px;min-width:110px" id="upi-done" onclick="upiFinish()">Done</button></div>`;
  $('#modal').style.maxWidth='440px';$('#modalBg').classList.add('on');setTimeout(()=>{const d=document.getElementById('upi-done');if(d)d.focus()},30)}
-function upiFinish(){const r=S.reg;if(S.cartPay){const refs=[];S.cart.forEach(it=>{S.reg=Object.assign(clone(it.snap),{gw:r.gw,pay:r.pay});makeBookings('Confirmed',{txn:UPI.ref,gw:r.gw,pay:r.pay});refs.push(...S.newRefs)});S.newRefs=refs;S.cart=[];S.cartPay=false}else makeBookings('Confirmed',{txn:UPI.ref,gw:r.gw,pay:r.pay});UPI.ref='';closeModal();S.reg=null;go('#/my');setTimeout(()=>toast('Payment successful. Your bookings are confirmed.','check'),80)}
+function upiFinish(){const r=S.reg;if(S.cartPay){const refs=[];const paidIds=cartSel().map(x=>x.id);cartSel().forEach(it=>{S.reg=Object.assign(clone(it.snap),{gw:r.gw,pay:r.pay});makeBookings('Confirmed',{txn:UPI.ref,gw:r.gw,pay:r.pay});refs.push(...S.newRefs)});S.newRefs=refs;S.cart=S.cart.filter(x=>!paidIds.includes(x.id));S.cartPay=false}else makeBookings('Confirmed',{txn:UPI.ref,gw:r.gw,pay:r.pay});UPI.ref='';closeModal();S.reg=null;go('#/my');setTimeout(()=>toast('Payment successful. Your bookings are confirmed.','check'),80)}
 function payLink(){const r=S.reg,c=calc();const link='https://pay.osehub.com/l/'+(hash(r.ev+''+Date.now())%999999);
  modal('Payment Link',`<p class="muted">Share this link to pay ${inr(c.total)} for ${ev(r.ev).title}. The registration stays <b>Submitted (Pending Payment)</b> until it is paid.</p><div class="row mt16"><input class="inp" value="${link}" readonly><button class="btn btn-o" onclick="toast('Payment link copied','copy')">${ic('copy',14)}Copy</button></div>`,
  `<button class="btn btn-o" onclick="toast('Opening WhatsApp…','msg')">Share on WhatsApp</button><button class="btn btn-p" onclick="linkDone()">Done</button>`)}
