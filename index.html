@@ -322,6 +322,8 @@ details.acc ul{margin-top:6px}
 .ppc.off{background:#F6F7F9;opacity:.75;cursor:help}.ppc.off b,.ppc.off .ppc-sch{color:var(--muted)}
 .pbadge{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;flex:none}.pbadge.red{background:#FDE7E7;color:#C62828}.pbadge.blue{background:var(--primary-50);color:var(--primary)}.pbadge.amber{background:#FFF1DB;color:#B26A00}.pbadge.green{background:#E3F6EA;color:#1B7F3B}
 .regev{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}.regev-p{width:217px;height:145px;border-radius:10px;overflow:hidden;flex:none}.regev-p>*{height:100%}
+.offtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;color:#1B7F3B;background:#E3F6EA;border-radius:999px;padding:1px 7px}
+.docf{display:flex;align-items:center;gap:12px;border:1px dashed #C9CDD6;border-radius:10px;padding:12px 14px;background:#fff}.docf.ok{border-style:solid;border-color:#BFE6CC;background:#F3FBF6}
 .pblk{border:1px solid var(--border);border-radius:12px;background:#fff}.pblk-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--divider)}.pblk-h .avatar{width:40px;height:40px}.pblk-b{padding:16px 18px}
 @media(max-width:700px){.regev-p{width:100%;height:160px}.regwrap{padding:16px}}
 .cq{border-top:1px solid var(--divider);margin-top:16px;padding-top:16px}.cq:first-of-type{border-top:0;padding-top:4px}.cq-t{font-weight:500;font-size:14px;color:var(--muted);margin-bottom:6px}.cq-q{font-weight:600;color:var(--text)}
@@ -359,6 +361,7 @@ details.acc ul{margin-top:6px}
 .paym button.on{border-color:var(--primary);background:var(--primary-50);color:var(--primary)}
 .sumline{display:flex;justify-content:space-between;padding:6px 0}
 .formsec{font-size:15px;font-weight:600;margin:4px 0 12px}
+.passgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.passgrid .pass{max-width:none}
 .pass{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#fff;max-width:360px;width:100%}
 .pass-top{background:var(--primary);color:#fff;padding:16px 18px}
 .pass-mid{padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;border-bottom:2px dashed var(--border)}
@@ -515,8 +518,8 @@ const ROLES={
 };
 const NAV={
  guest:[],
- parent:[['Discover Events','#/events','grid'],['My Events','#/my','ticket'],['Requests','#/requests','inbox'],['Notifications','#/notifications','bell',3]],
- student:[['Discover Events','#/events','grid'],['My Events','#/my','ticket'],['Notifications','#/notifications','bell',2]],
+ parent:[['Discover Events','#/events','grid'],['My Bookings','#/my','ticket'],['Requests','#/requests','inbox'],['Notifications','#/notifications','bell',3]],
+ student:[['Discover Events','#/events','grid'],['My Bookings','#/my','ticket'],['Notifications','#/notifications','bell',2]],
  coach:[['Dashboard','#/coach','home'],['Discover Events','#/events','grid'],['Bulk Registration','#/bulk','users'],['Rosters & Check-in','#/rosters','file'],['Notifications','#/notifications','bell',2]],
  partner:[['Dashboard','#/coach','home'],['Discover Events','#/events','grid'],['Group Registration','#/bulk','users'],['Group Roster & Passes','#/rosters','file'],['Notifications','#/notifications','bell',1]],
  speaker:[['My Profile','#/speaker','user'],['My Slots & Agenda','#/slots','calendar'],['Discover Events','#/events','grid']],
@@ -1063,6 +1066,7 @@ function vRegister(){
    <div class="meta mt12"><div>${ic('calendar')}<span>${e.date} · ${e.time}</span></div><div>${ic(e.mode==='Online'?'video':'pin')}<span>${V[0]}</span></div></div></div>
   ${e.mode!=='Online'?`<div style="flex:1;min-width:220px" class="meta"><div style="align-items:flex-start">${ic('map')}<span>Address: ${V[1]}<br><a class="small" onclick="toast('Opening Google Maps','pin')">Get directions ↗</a></span></div></div>`:'<div style="flex:1;min-width:220px"></div>'}</div>`;
  /* per selected participant details */
+ const pct=(e.disc.includes('Early-bird 10%')?10:0)+(r.promoOk==='SIB15'?15:0);
  const pblock=p=>{const [s,sc]=pStatus(e,p);const C=checks(e,p);const P=passesFor(e,p);const k=r.pass[p.id]||P[0][0];
   const I=r.info[p.id]||(r.info[p.id]={tee:'M',med:''});const A=r.acc[p.id]||(r.acc[p.id]={wheel:false,sign:false,sensory:false,notes:''});
   const pr=(P.find(q=>q[0]===k)||P[0])[2];
@@ -1070,9 +1074,10 @@ function vRegister(){
    <div class="pblk-b">
       ${s==='Action needed'?`<div class="alert warn mt12">${ic('alert')}<div style="flex:1" class="small">${C.filter(x=>!x.ok).map(x=>x.m).join(' ')}</div><button class="btn btn-o btn-sm" onclick="uploadDoc()">${ic('upload',13)}Upload</button></div>`:''}
    ${s==='Waitlist'?`<div class="alert warn mt12">${ic('clock')}<span class="small">All seats are booked. Join the waitlist — if a seat opens you’ll get 24 hours to confirm and pay.</span></div>`:''}
-   ${s!=='Waitlist'?`<div class="small b mt16 mb8">Pass</div><div class="vgrid">${P.map(([pk,n,pp,inc])=>`<label class="vcard ${k===pk?'on':''}"><div class="top"><input type="radio" name="pass-${p.id}" ${k===pk?'checked':''} onchange="S.reg.pass['${p.id}']='${pk}';render()"><b>${n}</b></div><div class="sub">${inc}</div><div class="bot"><span>Per person</span><span><b>${pp?inr(pp):'Free'}</b></span></div></label>`).join('')}</div>
+   ${s!=='Waitlist'?`<div class="small b mt16 mb8">Pass</div><div class="vgrid">${P.map(([pk,n,pp,inc])=>`<label class="vcard ${k===pk?'on':''}"><div class="top"><input type="radio" name="pass-${p.id}" ${k===pk?'checked':''} onchange="S.reg.pass['${p.id}']='${pk}';render()"><b>${n}</b></div><div class="sub">${inc}</div><div class="bot"><span>Per person${pp&&pct?` <span class="offtag">${pct}% off</span>`:''}</span><span>${pp&&pct?`<s class="small muted" style="margin-right:6px">${inr(pp)}</s>`:''}<b>${pp?inr(Math.round(pp*(100-pct)/100)):'Free'}</b></span></div></label>`).join('')}</div>
    <div class="small b mt16 mb8">Details</div><div class="grid g3">${p.adult?`<div class="field"><label>Mobile</label><input class="inp" value="+91 98200 54321" disabled></div><div class="field"><label>Email</label><input class="inp" value="neha.sharma@example.com" disabled></div><div class="field"><label>Relation</label><input class="inp" value="Mother" disabled></div>`:
    `<div class="field"><label>${p.vib?'Admission no.':'School'}</label><input class="inp" value="${p.vib?p.adm:p.school}" disabled></div><div class="field"><label>Date of birth</label><input class="inp" value="${p.dob}" disabled></div><div class="field"><label>T-shirt size</label><select class="inp" onchange="S.reg.info['${p.id}'].tee=this.value">${['XS','S','M','L','XL'].map(z=>`<option ${I.tee===z?'selected':''}>${z}</option>`).join('')}</select></div><div class="field" style="grid-column:1/-1"><label>Medical notes / allergies</label><input class="inp" placeholder="Optional" value="${I.med}" oninput="S.reg.info['${p.id}'].med=this.value"></div>`}</div>
+   ${e.docs.length&&!p.adult?`<div class="small b mt16 mb8">Documents</div><div class="field" style="max-width:560px"><label>${e.docs[0]}<span class="req">*</span></label>${(p.id==='k1'?S.docs.k1:true)?`<div class="docf ok"><span style="color:var(--green)">${ic('file',20)}</span><div style="flex:1;min-width:0"><b style="font-weight:500">${p.id==='k1'&&typeof S.docs.k1==='string'?S.docs.k1:(p.name.split(' ')[0].toLowerCase()+'_fitness_cert.pdf')}</b><div class="small" style="color:var(--green)">${ic('check',12)} Uploaded · verified</div></div><a class="small" onclick="toast('Opening document','file')">View</a><a class="small" onclick="uploadDoc()">Replace</a></div>`:`<div class="docf"><span class="muted">${ic('upload',20)}</span><div style="flex:1"><b style="font-weight:500">No file uploaded</b><div class="small muted">PDF/JPG up to 5 MB</div></div><button class="btn btn-o btn-sm" onclick="uploadDoc()">${ic('upload',13)}Upload</button></div>`}</div>`:''}
    <div class="small b mt16 mb8">Accessibility requirements</div><div class="row wrap" style="gap:18px">${[['wheel','Wheelchair access'],['sign','Sign-language interpreter'],['sensory','Sensory-friendly seating']].map(([kk,l])=>`<label class="check small"><input type="checkbox" ${A[kk]?'checked':''} onchange="S.reg.acc['${p.id}'].${kk}=this.checked">${l}</label>`).join('')}</div>
    <input class="inp mt8" placeholder="Any other requirement (e.g. dietary, mobility, medication timing)" value="${A.notes}" oninput="S.reg.acc['${p.id}'].notes=this.value">`:''}
    </div></div>`};
@@ -1120,7 +1125,7 @@ function saveStudent(id){const n=$('#ns-name').value.trim();if(!/^[A-Za-z ]{3,}$
  const g=+$('#ns-grade').value,sch=$('#ns-school').value||'Other school';
  if(id){Object.assign(KIDS.find(x=>x.id===id),{name:n,grade:g,school:sch})}else{const kid={id:'k'+(KIDS.length+1),name:n,grade:g,age:g+5,dob:'10 Jun 2014',school:sch,vib:false,ini:n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()};KIDS.push(kid);if(S.reg)S.reg.sel.push(kid.id)}
  closeModal();toast(id?'Participant details updated':'Participant added');render()}
-function uploadDoc(){modal('Upload medical fitness certificate',`<div class="dashed">${ic('upload',28)}<p class="mt8"><b>Drop file here</b> or click to browse</p><p class="small muted">PDF/JPG up to 5 MB · signed by a registered medical practitioner</p></div><div class="row mt12">${pill(ic('file',12)+' fitness_cert_aarav.pdf','blue')}<span class="small muted">Ready to upload</span></div>`,`<button class="btn btn-o" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="S.docs.k1=true;closeModal();toast('Document uploaded · eligibility re-checked');render()">Upload</button>`)}
+function uploadDoc(){modal('Upload medical fitness certificate',`<div class="dashed">${ic('upload',28)}<p class="mt8"><b>Drop file here</b> or click to browse</p><p class="small muted">PDF/JPG up to 5 MB · signed by a registered medical practitioner</p></div><div class="row mt12">${pill(ic('file',12)+' fitness_cert_aarav.pdf','blue')}<span class="small muted">Ready to upload</span></div>`,`<button class="btn btn-o" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="S.docs.k1='fitness_cert_aarav.pdf';closeModal();toast('Document uploaded','check');render()">Upload</button>`)}
 
 /* ---- payment (same as Summer Camp) ---- */
 function payMethod(){modal('Select Payment Method',`<div class="col">
@@ -1165,9 +1170,9 @@ function vConfirm(){
  <div class="row wrap" style="align-items:flex-start;gap:18px">${ps.map(p=>passHTML(e,p.name,p.adult?'Parent pass':((passesFor(e,p).find(q=>q[0]===r.pass[p.id])||passesFor(e,p)[0])[1]))).join('')}${[...Array(r.spec||0)].map((_,i)=>passHTML(e,'Spectator '+(i+1),'Spectator pass')).join('')}</div>
  <div class="row wrap mt24"><button class="btn btn-p" onclick="S.reg=null;go('#/my')">Go to My Bookings</button><button class="btn btn-o" onclick="S.reg=null;pickCat('')">Explore more events</button></div>`);
 }
-function passHTML(e,name,type,seat){return `<div class="pass"><div class="pass-top" style="background:linear-gradient(140deg,${(POSTER[e.id]||{bg:['#2F55E4','#5B36E8']}).bg.join(',')})"><div class="small" style="opacity:.85">OSE Hub · ${type}</div><b style="font-weight:600">${e.title||e}</b><div class="small" style="opacity:.85">${e.date||''}</div></div>
+function passHTML(e,name,type,seat,bid){return `<div class="pass"><div class="pass-top" style="background:linear-gradient(140deg,${(POSTER[e.id]||{bg:['#2F55E4','#5B36E8']}).bg.join(',')})"><div class="small" style="opacity:.85">OSE Hub · ${type}</div><b style="font-weight:600">${e.title||e}</b><div class="small" style="opacity:.85">${e.date||''}</div></div>
  <div class="pass-mid">${qr(name+(e.id||e))}${barcode(name+(e.id||e))}<div class="small muted">Show the QR or barcode at entry · Pass #${(hash(name+(e.id||e))%900000+100000)}</div></div>
- <div class="pass-bot"><div><span class="muted">Attendee</span><b>${name}</b></div><div><span class="muted">Entry</span><b>Gate B · 7:45 AM</b></div><div><span class="muted">Seat / Zone${P()}</span><b>${seat||'Zone 3'}</b></div><div><span class="muted">Emergency</span><b>+91 22 4000 1234</b></div></div>
+ <div class="pass-bot"><div><span class="muted">Attendee</span><b>${name}</b></div><div><span class="muted">Entry</span><b>Gate B · 7:45 AM</b></div><div><span class="muted">Seat / Zone${P()}</span><b>${seat||'Zone 3'}</b></div><div><span class="muted">${bid?'Booking':'Emergency'}</span><b>${bid||'+91 22 4000 1234'}</b></div></div>
  <div style="padding:0 18px 16px" class="row"><button class="btn btn-o btn-sm" onclick="toast('Pass downloaded','download')">${ic('download',13)}Download</button><button class="btn btn-o btn-sm" onclick="toast('Added to wallet')">Add to wallet</button></div></div>`}
 function barcode(seed){let h=hash(seed),x=0,o='';for(let i=0;i<46;i++){h=Math.imul(h^h>>>13,2654435761)>>>0;const w=1+h%3;if(i%2===0)o+=`<rect x="${x}" y="0" width="${w}" height="34"/>`;x+=w}return `<svg width="${x}" height="34" viewBox="0 0 ${x} 34" style="max-width:220px;width:100%"><g fill="#111">${o}</g></svg>`}
 function receipt(){const r=S.reg,e=ev(r.ev),c=calc();modal('Payment receipt',`<div style="border:1px solid var(--border);border-radius:12px;padding:20px"><div class="row between"><span class="logo" style="font-size:26px">OS<i>E</i><small>HUB</small></span><div class="small muted" style="text-align:right">Receipt #RC-${hash(r.txn)%99999}<br>26 Nov 2026</div></div>
@@ -1203,9 +1208,10 @@ function vMy(){
   <div><h3>${e.title}</h3><div class="small muted">${r.status==='Rescheduled'?`<s>${e.date}</s> → <b style="color:var(--violet)">${r.newDate}</b>`:e.date} · ${e.time} · ${e.venue}</div><div class="small mt8">${r.who.join(', ')} · ${r.tickets}</div></div></div>
   <div class="col" style="align-items:flex-end;gap:6px">${pill(r.status,statusPill(r.status))}<span class="small muted">${r.id}</span></div></div>
   ${r.status==='Rescheduled'?`<div class="alert warn mt16">${ic('calendar')}<div style="flex:1"><b>This event has been rescheduled to ${r.newDate}.</b>${P()}<div class="small">Please confirm whether you can still attend. Declining gives you a full refund or event credit.</div><div class="row mt8"><button class="btn btn-p btn-sm" onclick="resched('${r.id}',true)">Accept new date</button><button class="btn btn-o btn-sm" onclick="resched('${r.id}',false)">Decline &amp; refund</button></div></div></div>`:''}
+  ${['Confirmed','Rescheduled'].includes(r.status)?`<div class="divider"></div><div class="row between wrap mb12"><b style="font-weight:500">Event pass${r.who.length>1?'es':''} <span class="small muted" style="font-weight:400">· ${r.who.length} attendee${r.who.length>1?'s':''}</span></b><span class="small muted">${ic('shield',13)} Scan at the entry gate — valid only for the registered attendee</span></div><div class="passgrid">${r.who.map(n=>passHTML(e,n,'Event pass',r.seat,r.id)).join('')}</div>`:''}
   <div class="divider"></div>
   <div class="grid g4" style="gap:10px">
-   <button class="btn btn-o btn-sm" onclick="showPass(${e.id},'${r.who[0]}','${r.seat||''}')">${ic('ticket',14)}View pass (QR)</button>
+   <button class="btn btn-o btn-sm" onclick="showPass(${e.id},'${r.who[0]}','${r.seat||''}')">${ic('ticket',14)}Open full-screen pass</button>
    ${e.mode==='Online'?`<button class="btn btn-o btn-sm" onclick="toast('Opening secure meeting link…','video')">${ic('video',14)}Join link${P()}</button>`:`<button class="btn btn-o btn-sm" onclick="preEvent(${e.id})">${ic('map',14)}Venue &amp; logistics${P()}</button>`}
    ${r.amt?`<button class="btn btn-o btn-sm" onclick="toast('Receipt downloaded','download')">${ic('file',14)}Receipt</button>`:`<button class="btn btn-o btn-sm" onclick="toast('Brochure downloaded','download')">${ic('file',14)}Brochure (PDF)</button>`}
    <button class="btn btn-o btn-sm" onclick="manage('${r.id}')">${ic('sliders',14)}Manage</button>
@@ -1224,7 +1230,7 @@ function vMy(){
   ${S.myRegs.filter(r=>r.amt).map(r=>`<tr><td>22 Nov 2026</td><td>${ev(r.ev).title}</td><td>${r.txn}</td><td>UPI</td><td>${inr(r.amt)}</td><td>${pill('Paid','green')}</td><td><a onclick="toast('Receipt downloaded','download')">${ic('download',14)} PDF</a></td></tr>`).join('')}
   <tr><td>02 Nov 2026</td><td>Monsoon Music Camp</td><td>TXN8823307710</td><td>Card</td><td>${inr(1500)}</td><td>${pill('Refunded','violet')}</td><td><a onclick="toast('Receipt downloaded','download')">${ic('download',14)} PDF</a></td></tr></table></div>`;
  const kpis=`<div class="grid g4 mb16">${[['Upcoming',regs.length,'calendar'],['Passes',regs.length+1,'ticket'],['Certificates',S.past.filter(p=>p.cert).length,'award'],['On waitlist',S.waitlist.length,'clock']].map(([l,v,i])=>`<div class="card kpi"><div class="row between"><span class="l">${l}</span><span class="muted">${ic(i)}</span></div><div class="v">${v}</div></div>`).join('')}</div>`;
- return shell('My Events',`<div class="page-head"><div><h1>${isS?'My events':'My family’s events'}</h1><p>${isS?'Your passes, links and certificates.':'Tickets, passes, receipts, certificates and requests for Aarav &amp; Myra.'}</p></div><button class="btn btn-p" onclick="go('#/events')">${ic('plus')}Find events</button></div>
+ return shell('My Bookings',`<div class="page-head"><div><h1>${isS?'My events':'My family’s events'}</h1><p>${isS?'Your passes, links and certificates.':'Tickets, passes, receipts, certificates and requests for Aarav &amp; Myra.'}</p></div><button class="btn btn-p" onclick="go('#/events')">${ic('plus')}Find events</button></div>
  ${kpis}<div class="tabs">${tabs.map(([k,l,n])=>`<button class="${t===k?'on':''}" onclick="S.myTab='${k}';render()">${l}${n?` <span class="pill" style="margin-left:4px">${n}</span>`:''}</button>`).join('')}</div>${body}`);
 }
 function showPass(id,name,seat){const e=ev(id);modal('E-ticket / pass',`<div style="display:grid;place-items:center">${passHTML(e,name,'Event pass',seat)}</div>`)}
