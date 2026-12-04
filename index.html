@@ -362,22 +362,27 @@ details.acc ul{margin-top:6px}
 .sumline{display:flex;justify-content:space-between;padding:6px 0}
 .formsec{font-size:15px;font-weight:600;margin:4px 0 12px}
 .passgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.bkwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
-.bkside{position:sticky;top:84px;display:flex;flex-direction:column;gap:8px;min-height:calc(100vh - 140px)}
-.bkside a{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:12px;color:var(--text);font-size:16px;cursor:pointer}.bkside a:hover{background:var(--primary-50)}.bkside a.on{background:#26357A;color:#fff}
-.bkmain{padding:24px 26px}
-.bkps{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.bkp{flex:0 0 300px;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
-.bkp.on{border-color:#26357A}.bkp .rd{width:18px;height:18px;border:1.5px solid #9AA0B0;border-radius:50%;flex:none;margin-top:2px;display:grid;place-items:center}.bkp.on .rd{border-color:var(--primary)}.bkp.on .rd::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--primary)}
-.bkp .avatar{width:40px;height:40px;font-size:13px;background:#EEF0F5;color:#4A5064;flex:none}.bkp b{font-weight:500;font-size:13px;display:block}
-.bkp-s{border-top:1px solid var(--divider);margin-top:6px;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tiny{font-size:12px}
-.bkc{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:#fff;display:grid;grid-template-columns:1fr auto;grid-template-areas:"top top" "mid date" "act act";gap:6px 16px}
-.bkc-top{grid-area:top;display:flex;gap:14px;align-items:flex-start}.bkc-thumb{width:80px;height:80px;border-radius:8px;overflow:hidden;flex:none}.bkc-thumb>*{height:100%}
-.bkc-t{font-weight:500;font-size:18px;margin-top:4px}.bkc-pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.bkc-pr b{font-size:20px;font-weight:500}.bkc-pr s{color:var(--muted)}
-.bkc-mid{grid-area:mid;display:flex;flex-direction:column;gap:4px}.bkc-date{grid-area:date;align-self:end;font-weight:500}
-.bkc-act{grid-area:act;display:flex;gap:18px;align-items:center;margin-top:8px}.bkc-act a{font-size:15px;cursor:pointer}
-@media(max-width:820px){.bkwrap{grid-template-columns:1fr}.bkside{position:static;min-height:0;flex-direction:row;flex-wrap:wrap}.bkside span{display:none}.bkp{flex-basis:240px}.bkc{grid-template-areas:"top top" "mid mid" "date date" "act act"}}
+.bkpage{display:grid;grid-template-columns:266px minmax(0,1fr);min-height:calc(100vh - 57px);background:#F7F8FA}
+.bkside{background:#fff;border-right:1px solid var(--border);padding:44px 30px 36px;display:flex;flex-direction:column;gap:14px;position:sticky;top:57px;height:calc(100vh - 57px)}
+.bkside a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;color:var(--text);font-size:19px;cursor:pointer}.bkside a:hover{background:var(--primary-50)}.bkside a.on{background:#26357A;color:#fff;font-size:20px}
+.bkcontent{padding:40px 44px 64px}
+.bkmain{background:#fff;border:1px solid var(--border);border-radius:20px;padding:34px 30px}
+.bkps{display:flex;gap:20px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.bkps::-webkit-scrollbar{display:none}
+.bkp{flex:0 0 375px;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px 12px;cursor:pointer;background:#fff}
+.bkp.on{border:2px solid #26357A}.bkp .rd{width:22px;height:22px;border:1.5px solid #6B7080;border-radius:50%;flex:none;margin-top:2px;display:grid;place-items:center}.bkp.on .rd{border-color:var(--primary)}.bkp.on .rd::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--primary)}
+.bkp .avatar{width:46px;height:46px;font-size:16px;background:#F1F2F5;color:#4A5064;flex:none;font-weight:500}.bkp b{font-weight:600;font-size:14px;display:block;margin-top:4px}
+.bkp-s{border-top:1px solid var(--border);margin-top:8px;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkp .tiny{font-size:12.5px}
+.tiny{font-size:13px}
+.bksort{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-size:16px;cursor:pointer;color:var(--text)}
+.bkc{border:1px solid var(--border);border-radius:16px;padding:16px 20px 18px;background:#fff;display:grid;grid-template-columns:1fr auto;grid-template-areas:"top top" "mid date" "act act";gap:8px 16px}
+.bkc-top{grid-area:top;display:flex;gap:16px;align-items:flex-start}.bkc-thumb{width:87px;height:87px;border-radius:8px;overflow:hidden;flex:none}.bkc-thumb>*{height:100%}
+.bkc .tiny.muted{color:#3A4152;font-size:14px}.bkc-t{font-weight:400;font-size:20px;margin-top:8px}
+.bkc-pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:4px}.bkc-pr b{font-size:22px;font-weight:500}.bkc-pr s{color:var(--muted);font-size:18px}
+.bkc-mid{grid-area:mid;display:flex;flex-direction:column;gap:8px;margin-top:4px}.bkc-mid .small{font-size:14.5px}.bkc-mid .tiny{color:#5A6072;font-size:14px}
+.bkc-date{grid-area:date;align-self:end;font-weight:500;font-size:15.5px;color:#3A4152}
+.bkc-act{grid-area:act;display:flex;gap:20px;align-items:center;margin-top:18px}.bkc-act a{font-size:17px;cursor:pointer;color:var(--primary)}
+@media(max-width:900px){.bkpage{grid-template-columns:1fr}.bkside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px 16px;border-right:0;border-bottom:1px solid var(--border)}.bkside span{display:none}.bkside a{font-size:15px;padding:10px 14px}.bkcontent{padding:16px}.bkmain{padding:18px}.bkp{flex-basis:260px}.bkc{grid-template-areas:"top top" "mid mid" "date date" "act act"}}
 .passgrid .pass{max-width:none}
 .pass{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#fff;max-width:360px;width:100%}
 .pass-top{background:var(--primary);color:#fff;padding:16px 18px}
@@ -1238,13 +1243,13 @@ function vMy(){
    <div class="bkc-mid"><div class="small">${me.name}</div><div class="tiny muted">${V[0]}</div><div class="tiny muted">${e.date} · ${e.time}</div>${tee?`<div class="tiny muted">T-Shirt: ${tee}</div>`:''}${r.status==='Rescheduled'?`<div class="tiny" style="color:var(--violet)">Rescheduled to ${r.newDate}</div>`:''}<span style="flex:1"></span></div>
    <div class="bkc-date small">Booking Date : ${r.date||'22 Nov 2026'}</div>
    <div class="bkc-act">${live?`<a onclick="cancelBk('${r.id}')">Cancel Booking</a>`:r.status==='Cancelled'?'<span class="small muted">Refund initiated · 5–7 working days</span>':'<span></span>'}<span style="flex:1"></span>${live?`<a onclick="showPass(${e.id},'${me.name}','${r.seat||''}','${r.id}')">Event Pass</a>`:''}${r.amt?`<a onclick="bkReceipt('${r.id}')">Receipt</a>`:''}</div></div>`};
- const side=`<aside class="bkside"><a onclick="go('#/profile')">${ic('user',20)}Profile</a><a class="on">${ic('ticket',20)}My Bookings</a><span style="flex:1"></span><a onclick="logout()">${ic('back',20)}Logout</a></aside>`;
- return shell('My Bookings',`<div class="bkwrap">${side}<div class="card bkmain">
-  <h2 style="font-weight:500;font-size:19px">${S.role==='student'?'My Bookings':'Student Bookings'}</h2>
-  <div class="bkps mt16">${PP.map(pcard).join('')}</div>
-  ${groups.length?groups.map(([m,items],i)=>`<div class="row between mt24 mb12"><b style="font-weight:500;font-size:16px">${m}</b>${i===0?`<button class="btn btn-o btn-sm" onclick="S.bkSort=S.bkSort==='desc'?'asc':'desc';render()">${ic('sliders',14)}Sort by: ${S.bkSort==='desc'?'Latest first':'Earliest first'}</button>`:''}</div><div class="col" style="gap:14px">${items.map(card).join('')}</div>`).join('')
+ const side=`<aside class="bkside"><a onclick="go('#/profile')">${ic('user',22)}Profile</a><a class="on">${ic('ticket',22)}My Bookings</a><span style="flex:1"></span><a onclick="logout()"><svg class="svg" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/></svg>Logout</a></aside>`;
+ return `${hdr()}<div class="bkpage">${side}<main class="bkcontent"><div class="bkmain">
+  <h2 style="font-weight:500;font-size:20px">${S.role==='student'?'My Bookings':'Student Bookings'}</h2>
+  <div class="bkps mt24">${PP.map(pcard).join('')}</div>
+  ${groups.length?groups.map(([m,items],i)=>`<div class="row between mb16" style="margin-top:32px"><span style="font-size:18px">${m}</span>${i===0?`<button class="bksort" title="${S.bkSort==='desc'?'Latest first':'Earliest first'}" onclick="S.bkSort=S.bkSort==='desc'?'asc':'desc';toast('Sorted: '+(S.bkSort==='desc'?'latest first':'earliest first'),'check');render()"><svg class="svg" style="width:16px;height:16px;color:var(--primary)" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>Sort by</button>`:''}</div><div class="col" style="gap:14px">${items.map(card).join('')}</div>`).join('')
   :`<div class="dashed mt24" style="padding:32px">${ic('ticket',24)}<p class="mt8"><b style="color:var(--text);font-weight:500">No bookings for ${me.name.split(' ')[0]} yet</b></p><p class="small muted mt8"><a onclick="pickCat('')">Explore events</a></p></div>`}
- </div></div>`)}
+ </div></main></div>`}
 function showPass(id,name,seat,bid){const e=ev(id);modal('Event pass',`<div style="display:grid;place-items:center">${passHTML(e,name,'Event pass',seat,bid)}</div><p class="small muted mt12" style="text-align:center">${ic('shield',13)} Scan at the entry gate — valid only for the registered attendee.</p>`)}
 function preEvent(id){const e=ev(id);modal('Before you go',`<dl class="kv"><dt>Reporting time</dt><dd>7:45 AM (45 min before start)</dd><dt>Entry gate</dt><dd>Gate B – participants · Gate A – parents</dd><dt>Parking</dt><dd>Basement P2, limited. Shuttle from Andheri stn.</dd><dt>Dress code</dt><dd>School sports uniform</dd><dt>What to bring</dt><dd>${e.bring.join(', ')||'—'}</dd><dt>Emergency contact</dt><dd>Event desk +91 22 4000 1234</dd><dt>Medical</dt><dd>First-aid at Gate B, ambulance on standby</dd></dl><div class="mapbox mt16"><div class="pin"></div></div><div class="row mt12"><button class="btn btn-o btn-sm" onclick="toast('Map downloaded','download')">${ic('map',13)}Parking &amp; gate map${P()}</button><button class="btn btn-o btn-sm" onclick="toast('Bus route PDF downloaded','download')">${ic('file',13)}Bus routes</button></div>`)}
 function manage(id){modal('Manage registration '+id,`<div class="col">
