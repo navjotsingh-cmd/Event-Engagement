@@ -59,6 +59,30 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .dr-pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.dr-pr b{font-size:17px;font-weight:600}.dr-pr s{color:var(--muted);font-size:13px}
 .dr-ic{border:0;background:none;cursor:pointer;color:var(--primary);padding:2px;display:grid;place-items:center}
 .cartdr{width:min(740px,100vw)}
+.xrow{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:12px;cursor:pointer;background:#fff;margin-bottom:10px}.xrow:hover{border-color:#B9C5EE}.xrow.on{border-color:var(--primary);background:#F5F8FF}
+.xrow input{width:18px;height:18px;accent-color:var(--primary);flex:none}.xrow b{font-weight:500}.xrow .xpr{font-weight:600;white-space:nowrap}
+.sc-stoprow{display:flex;flex-direction:column;gap:10px;margin:-2px 0 12px;padding:12px 14px;border:1px dashed #c9d4f5;border-radius:12px;background:#fff}.sc-stoprow.invalid{border-color:#e0908a;background:#fdf6f5}
+.sc-stoplbl{font-weight:500;font-size:14px}.sc-stoplbl i{color:var(--red);font-style:normal}.sc-stoprow .bad{color:#c0322b;font-size:13px}
+.sc-stoplegs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.sc-leg{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1.5px solid #d7dbe3;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit;min-width:0}.sc-leg:hover{border-color:var(--primary)}
+.sc-stopcta{color:var(--primary)!important;font-weight:600}.sc-stopgo{flex:none;margin-left:auto;color:var(--primary);font-size:13px;font-weight:600}
+.ss-body{display:flex;flex-direction:column;gap:14px}
+.ss-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ss-tab{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1.5px solid #d7dbe3;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.ss-tab.on{border-color:var(--primary);background:#f5f8ff;box-shadow:0 0 0 1px var(--primary)}.ss-tab.done .ss-tabic{background:#e3f4ea;color:#17663a}
+.ss-tabic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eef3ff;color:var(--primary)}
+.ss-tabtxt{display:flex;flex-direction:column;min-width:0}.ss-tabtxt b{font-weight:600;font-size:14.5px}.ss-tabtxt small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-same{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#f7f8fa;cursor:pointer}.ss-same input{margin-top:3px;width:16px;height:16px;accent-color:var(--primary)}.ss-same span{display:flex;flex-direction:column}.ss-same b{font-weight:500}.ss-same small{color:var(--muted);font-size:12.5px}
+.ss-search{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid #c9ccd3;border-radius:10px;color:var(--muted)}.ss-search input{flex:1;border:0;outline:0;font:inherit;background:transparent;color:var(--text)}.ss-search:focus-within{border-color:var(--primary)}
+.ss-routes{display:flex;flex-direction:column;gap:12px}
+.ss-route{border:1px solid #e3e6ec;border-radius:12px;overflow:hidden}.ss-route header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f7f8fa;border-bottom:1px solid #e3e6ec}.ss-route header b{font-weight:600}.ss-route header small{margin-left:auto;color:var(--muted);font-size:12.5px}
+.ss-rcode{padding:2px 8px;border-radius:6px;background:#1f2a44;color:#fff;font-size:12px;font-weight:600}
+.ss-route ul{list-style:none;margin:0;padding:6px;display:flex;flex-direction:column;gap:2px}
+.ss-stop{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:9px;cursor:pointer}.ss-stop:hover{background:#f5f7fb}.ss-stop.on{background:#eef3ff}
+.ss-dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #9aa0ad;background:#fff;display:grid;place-items:center}.ss-stop.on .ss-dot{border-color:var(--primary)}.ss-stop.on .ss-dot:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.ss-name{flex:1;font-size:15px}.ss-time{font-size:13px;font-weight:600;color:#2f3b63;background:#eef0f4;padding:2px 10px;border-radius:999px}.ss-stop.on .ss-time{background:var(--primary);color:#fff}
+.modal-f:has(.ss-sum){flex-wrap:wrap;justify-content:flex-end}.ss-sum{flex:1 1 100%;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}.ss-sum b{color:var(--text);font-weight:500}
+@media(max-width:640px){.sc-stoplegs,.ss-tabs{grid-template-columns:1fr}}
 .cd-h{display:flex;align-items:center;gap:22px;padding:20px 20px 16px;margin:0 0 0;border-bottom:2px solid #E6E8EC;margin:0 0 0}.cd-h h2{font-size:26px;font-weight:500;flex:1}.cd-h h2 span{font-size:15px;color:#4A4F57;font-weight:400;margin-left:4px}
 .cd-clear{color:#8A8F99;font-size:14px;cursor:pointer}.cd-clear.off{pointer-events:none;opacity:.5}
 .cd-sel{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:15.5px}
@@ -1157,12 +1181,37 @@ function alternates(e,p){return EVENTS.filter(x=>x.status==='Published'&&x.id!==
 function lines(){const r=S.reg,e=ev(r.ev);const L=[];
  people().filter(p=>r.sel.includes(p.id)&&['Eligible','Action needed'].includes(pStatus(e,p)[0])).forEach(p=>{const P=passesFor(e,p);const k=r.pass[p.id]||P[0][0];const x=P.find(q=>q[0]===k)||P[0];L.push([`${p.name} · ${x[1]}`,x[2],'pass'])});
  if(r.spec)L.push([`${r.spec} × Spectator pass`,r.spec*specPrice(e),'pass']);
- addonsOf(e).forEach(([k,n,pr])=>{if(r.add[k])L.push([`${r.add[k]} × ${n}`,r.add[k]*pr,'addon'])});return L}
+ const pn=Math.max(1,L.filter(l=>l[2]==='pass'&&!/Spectator/.test(l[0])).length);addonsOf(e).forEach(([k,n,pr])=>{if(r.add[k])L.push([`${pn} × ${n}`,pn*pr,'addon'])});return L}
 function calc(){const r=S.reg,e=ev(r.ev);const L=lines();const passes=L.filter(l=>l[2]==='pass').reduce((a,l)=>a+l[1],0);const sub=L.reduce((a,l)=>a+l[1],0);
  let disc=0;const dl=[];if(e.disc.includes('Early-bird 10%')&&passes){disc+=Math.round(passes*.1);dl.push('Early bird 10%')}
  if(r.promoOk==='SIB15'){disc+=Math.round(passes*.15);dl.push('SIB15')}if(r.promoOk==='REF100'){disc+=Math.min(100,sub-disc);dl.push('REF100')}
  const n=people().filter(p=>r.sel.includes(p.id)).length;return {sub,disc,dl:dl.join(' + '),total:sub-disc,n,now:sub-disc,L,passCount:L.filter(l=>l[2]==='pass').length-(r.spec?1:0)+r.spec}}
 function statusTrack(cur){const S3=['Draft','Submitted / Pending Payment','Confirmed'];const i=S3.indexOf(cur);return `<div class="status-track">${S3.map((s,k)=>`<span class="s ${k<i?'on':k===i?(cur==='Confirmed'?'on':'cur'):''}"><i></i>${s}</span>`).join('<span class="ln"></span>')}</div>`}
+const BUS_ROUTES=[
+ {code:'R1',name:'Andheri – Versova',stops:[['Andheri Station (West)','6:45 AM','5:40 PM'],['Lokhandwala Circle','6:55 AM','5:30 PM'],['Versova Metro Station','7:05 AM','5:20 PM'],['Four Bungalows','7:12 AM','5:12 PM']]},
+ {code:'R2',name:'Goregaon – Malad',stops:[['Goregaon Station (East)','6:40 AM','5:45 PM'],['Oberoi Mall','6:50 AM','5:35 PM'],['Malad Infiniti Mall','7:00 AM','5:25 PM']]},
+ {code:'R3',name:'Borivali – Kandivali',stops:[['Borivali Station (West)','6:30 AM','5:55 PM'],['Kandivali Thakur Village','6:42 AM','5:42 PM'],['Poisar Depot','6:52 AM','5:32 PM']]}];
+const LEGS={pick:{title:'Pick-up',sub:'Home to venue',svg:'<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'},drop:{title:'Drop',sub:'Venue to home',svg:'<path d="M3 12h13"/><path d="m12 7 5 5-5 5"/><path d="M20 5v14"/>'}};
+const stopTxt=(st,leg)=>{if(!st)return '';const R=BUS_ROUTES.find(x=>x.code===st[0]);const p=R.stops[st[1]];return `${p[0]} · ${leg==='drop'?p[2]:p[1]}`};
+let BUS={tab:'pick',q:'',pick:null,drop:null,same:false};
+function busOpen(tab){const st=S.reg.stop||{};BUS={tab:tab||'pick',q:'',pick:st.pick||null,drop:st.drop||null,same:!!st.same};busDraw()}
+function busPickStop(code,i){BUS[BUS.tab]=[code,i];if(BUS.tab==='pick'&&BUS.same)BUS.drop=[code,i];if(BUS.tab==='pick'&&!BUS.drop)BUS.tab='drop';busDraw()}
+function busSame(on){BUS.same=on;if(on&&BUS.pick)BUS.drop=BUS.pick.slice();busDraw()}
+function busConfirm(){if(!BUS.pick||!BUS.drop){toast('Choose both a pick-up and a drop stop','pin');return}S.reg.stop={pick:BUS.pick,drop:BUS.drop,same:BUS.same};closeModal();render()}
+function busDraw(){const t=BUS.tab,q=BUS.q.toLowerCase();const lockDrop=t==='drop'&&BUS.same;
+ const tabs=['pick','drop'].map(k=>{const L=LEGS[k];return `<button class="ss-tab ${t===k?'on':''} ${BUS[k]?'done':''}" onclick="BUS.tab='${k}';busDraw()"><span class="ss-tabic"><svg class="svg" style="width:16px;height:16px" viewBox="0 0 24 24">${BUS[k]?'<path d="m5 12 5 5 9-10"/>':L.svg}</svg></span><span class="ss-tabtxt"><b>${L.title}</b><small>${BUS[k]?stopTxt(BUS[k],k):L.sub}</small></span></button>`}).join('');
+ const routes=BUS_ROUTES.map(R=>{const st=R.stops.map((p,i)=>[p,i]).filter(([p])=>!q||p[0].toLowerCase().includes(q)||R.name.toLowerCase().includes(q));if(!st.length)return '';
+  const list=t==='drop'?st.slice().reverse():st;
+  return `<div class="ss-route"><header><span class="ss-rcode">${R.code}</span><b>${R.name}</b><small>${R.stops.length} stops</small></header><ul>${list.map(([p,i])=>{const on=BUS[t]&&BUS[t][0]===R.code&&BUS[t][1]===i;
+   return `<li class="ss-stop ${on?'on':''}" onclick="busPickStop('${R.code}',${i})"><span class="ss-dot"></span><span class="ss-name">${p[0]}</span><span class="ss-time">${t==='drop'?p[2]:p[1]}</span></li>`}).join('')}</ul></div>`}).join('');
+ modal('Select your bus route',`<div class="ss-body"><p class="small muted">${ev(S.reg.ev).title} · Two-way transport. Choose where the bus picks up and drops off.</p>
+  <div class="ss-tabs">${tabs}</div>
+  ${t==='drop'?`<label class="ss-same"><input type="checkbox" ${BUS.same?'checked':''} onchange="busSame(this.checked)"><span><b>Drop at my pick-up stop</b><small>${BUS.pick?stopTxt(BUS.pick,'drop'):'Choose the pick-up stop first'}</small></span></label>`:''}
+  ${lockDrop?'':`<div class="ss-search">${ic('search',18)}<input id="ss-q" placeholder="Search stop or area" value="${BUS.q.replace(/"/g,'&quot;')}" oninput="BUS.q=this.value;busDraw();const i=document.getElementById('ss-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>
+  <div class="ss-routes">${routes||`<p class="small muted">No stop matches “${BUS.q}”. Try another area.</p>`}</div>`}
+  <p class="small muted">Buses have a lady attendant and GPS tracking. Final routes are shared 7 days before the event.</p></div>`,
+  `<div class="ss-sum">${BUS.pick||BUS.drop?['pick','drop'].filter(k=>BUS[k]).map(k=>`<span>${LEGS[k].title}: <b>${stopTxt(BUS[k],k)}</b></span>`).join(''):'No stop selected yet'}</div><button class="btn btn-o" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="busConfirm()">Confirm</button>`);
+ $('#modal').style.maxWidth='640px'}
 function qtyCtl(get,set,max){return `<div class="qty"><button onclick="${set}(-1)">−</button><span>${get}</span><button onclick="${set}(1)">+</button></div>`}
 function chSpec(d){const r=S.reg,c=calc();const v=r.spec+d;if(v<0)return;if(d>0&&c.passCount>=FAMILY_CAP){toast(`Family cap reached — max ${FAMILY_CAP} passes`,'alert');return}r.spec=v;render()}
 function chAdd(k,d){const r=S.reg;const v=(r.add[k]||0)+d;if(v<0||v>4)return;r.add[k]=v;render()}
@@ -1196,7 +1245,7 @@ function vRegister(){
  const st=ps.map(p=>pStatus(e,p)[0]);const allOk=ps.length>0&&st.every(s=>s==='Eligible');const wait=ps.length>0&&st.every(s=>s==='Waitlist');
  const eligible=ps.filter(p=>pStatus(e,p)[0]==='Eligible');const minors=ps.some(p=>!p.adult);
  const emOk=!minors||(r.em.name.trim()&&r.em.ph.trim().length>=10);
- const ok=allOk||wait;r.cq=r.cq||{};const CQ=consentQs(e,ps);const cqOk=CQ.every(q=>r.cq[q[0]]);const ready=ok&&cqOk&&r.cons.tc&&r.cons.waiver&&emOk&&c.passCount<=FAMILY_CAP;
+ const ok=allOk||wait;r.cq=r.cq||{};const CQ=consentQs(e,ps);const cqOk=CQ.every(q=>r.cq[q[0]]);const busOk=!r.add.bus||!!(r.stop&&r.stop.pick&&r.stop.drop);const ready=ok&&cqOk&&busOk&&r.cons.tc&&r.cons.waiver&&emOk&&c.passCount<=FAMILY_CAP;
  const eb=e.disc.includes('Early-bird 10%');
  /* participant selection card */
  const pc=p=>{const [s,sc]=pStatus(e,p);const on=r.sel.includes(p.id);const off=s==='Not Eligible'||s==='Registered';
@@ -1228,11 +1277,12 @@ function vRegister(){
    <div class="small b mt16 mb8">Accessibility requirements</div><div class="row wrap" style="gap:18px">${[['wheel','Wheelchair access'],['sign','Sign-language interpreter'],['sensory','Sensory-friendly seating']].map(([kk,l])=>`<label class="check small"><input type="checkbox" ${A[kk]?'checked':''} onchange="S.reg.acc['${p.id}'].${kk}=this.checked">${l}</label>`).join('')}</div>
    <input class="inp mt8" placeholder="Any other requirement (e.g. dietary, mobility, medication timing)" value="${A.notes}" oninput="S.reg.acc['${p.id}'].notes=this.value">`:''}
    </div></div>`};
- const addBlock=addonsOf(e).map(([k,n,pr])=>`<div class="row between" style="padding:10px 0;border-bottom:1px solid var(--divider)"><div><b style="font-weight:500">${n}</b><div class="small muted">${inr(pr)} each · optional</div></div>${qtyCtl(r.add[k]||0,`(d=>chAdd('${k}',d))`)}</div>`).join('');
+ const addBlock=addonsOf(e).map(([k,n,pr])=>{const on=!!r.add[k];const st=r.stop||{};const busRow=k==='bus'&&on?`<div class="sc-stoprow ${S.busTried&&!(st.pick&&st.drop)?'invalid':''}" onclick="event.preventDefault()"><div class="sc-stoplbl">Select your bus route <i>*</i></div><div class="sc-stoplegs">${['pick','drop'].map(l=>`<button class="sc-leg" onclick="event.preventDefault();event.stopPropagation();busOpen('${l}')"><span class="ss-tabic"><svg class="svg" style="width:16px;height:16px" viewBox="0 0 24 24">${LEGS[l].svg}</svg></span><span class="ss-tabtxt"><b>${LEGS[l].title} <span class="muted" style="font-weight:400;font-size:12.5px">· ${LEGS[l].sub}</span></b>${st[l]?`<small>Route ${st[l][0]} · ${stopTxt(st[l],l)}</small>`:`<small class="sc-stopcta">Tap to choose stop</small>`}</span><span class="sc-stopgo">${st[l]?'Change':ic('chev',16)}</span></button>`).join('')}</div>${S.busTried&&!(st.pick&&st.drop)?'<div class="bad">Choose a pick-up and a drop stop to continue.</div>':''}</div>`:'';
+  return `<label class="xrow ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="S.reg.add['${k}']=this.checked;render()"><div style="flex:1"><b>${n}</b><div class="small muted">${inr(pr)} per participant · optional</div></div><b class="xpr">${inr(pr)}</b></label>${busRow}`}).join('');
  const CN=(k,t,d,req)=>`<label class="pcard ${r.cons[k]?'sel':''}"><input type="checkbox" style="margin-top:3px;width:18px;height:18px;accent-color:var(--primary)" ${r.cons[k]?'checked':''} onchange="S.reg.cons.${k}=this.checked;render()"><div style="flex:1"><b style="font-weight:500">${t}</b>${req?' <span class="req">*</span>':' <span class="small muted">(optional)</span>'}<div class="small muted mt8">${d}</div></div></label>`;
  const extras=ps.length?`
   ${(addBlock||specPrice(e)||c.sub)&&!wait?`<div class="pblk"><div class="pblk-h"><span class="pi" style="width:36px;height:36px;border-radius:10px;background:var(--primary-50);color:var(--primary);display:grid;place-items:center">${ic('tag',18)}</span><div style="flex:1"><b style="font-weight:500;font-size:16px">Extras &amp; offers</b><div class="small muted">Spectator passes, add-ons and promo codes · family cap ${FAMILY_CAP} passes</div></div></div><div class="pblk-b">
-   ${specPrice(e)||!e.fee?`<div class="row between" style="padding:0 0 10px;border-bottom:1px solid var(--divider)"><div><b style="font-weight:500">Additional spectator passes</b><div class="small muted">${specPrice(e)?inr(specPrice(e))+' each':'Free'} · for family members not participating</div></div>${qtyCtl(r.spec,'chSpec')}</div>`:''}
+   ${specPrice(e)||!e.fee?`<label class="xrow ${r.spec?'on':''}"><input type="checkbox" ${r.spec?'checked':''} onchange="S.reg.spec=this.checked?1:0;render()"><div style="flex:1"><b>Additional spectator pass</b><div class="small muted">${specPrice(e)?inr(specPrice(e)):'Free'} · for a family member not participating</div></div><b class="xpr">${specPrice(e)?inr(specPrice(e)):'Free'}</b></label>`:''}
    ${addBlock}
    ${c.sub?`<div class="row mt16" style="max-width:460px"><input class="inp" id="promo" placeholder="Promo / referral code (REF100, SIB15)" value="${r.promo}"><button class="btn btn-o" onclick="applyPromo()">Apply</button></div>${r.promoOk?`<div class="small mt8" style="color:var(--green)">${ic('check',12)} ${r.promoOk} applied</div>`:r.promoOk===false?`<div class="small mt8" style="color:var(--red)">${ic('x',12)} Invalid or expired code</div>`:''}`:''}
    ${c.passCount>FAMILY_CAP?`<div class="alert err mt12">${ic('alert')}<span>Family cap is ${FAMILY_CAP} passes. Remove a spectator pass or participant.</span></div>`:''}</div></div>`:''}
@@ -1240,7 +1290,7 @@ function vRegister(){
   <div class="pblk" style="background:#FAFAFA"><div class="pblk-b" style="padding:20px"><b style="font-weight:600;font-size:16px">Consents</b>${CQ.map(([k,t,q])=>`<div class="cq"><div class="cq-t">${t}</div><div class="cq-q">${q} <span class="req">*</span></div><div class="row" style="gap:36px;margin-top:10px">${['Yes','No'].map(v=>`<label class="cq-r"><input type="radio" name="cq-${k}" ${r.cq[k]===v?'checked':''} onchange="setCq('${k}','${v}')"><span>${v}</span></label>`).join('')}</div></div>`).join('')}<p class="mt16" style="border-top:1px solid var(--divider);padding-top:16px">By continuing, you confirm that you have read and agree to the <a style="text-decoration:underline;font-weight:500" onclick="tcModal()">Terms &amp; Conditions</a>.</p>${r.cons.tc?`<div class="small mt8 row" style="gap:6px;color:var(--green)">${ic('check',14)}Terms &amp; Conditions accepted (incl. liability waiver)</div>`:``}</div></div>`:'';
  const base=Math.min(...(PP.find(p=>!p.adult)?passesFor(e,PP.find(p=>!p.adult)):passesFor(e,PP[0])).map(x=>x[2]));
  const has=c.passCount>0;const shown=has?c.total:(eb?Math.round(base*.9):base),strike=has?(c.disc?c.sub:0):(eb?base:0);const paid=!!(e.fee||c.total);
- const hint=!ps.length?'per participant · select who is attending':!has&&!ok?'per participant · complete the required action':!ok?'Upload the required document to continue':!ready?(!cqOk?'Answer the consent questions':!r.cons.tc?'Read and accept the Terms & Conditions':!emOk?'Add an emergency contact':'Family cap exceeded'):`${c.passCount} pass${c.passCount===1?'':'es'}${c.dl?' · '+c.dl:''}`;
+ const hint=!ps.length?'per participant · select who is attending':!has&&!ok?'per participant · complete the required action':!ok?'Upload the required document to continue':!ready?(!busOk?'Choose bus pick-up and drop stops':!cqOk?'Answer the consent questions':!r.cons.tc?'Read and accept the Terms & Conditions':!emOk?'Add an emergency contact':'Family cap exceeded'):`${c.passCount} pass${c.passCount===1?'':'es'}${c.dl?' · '+c.dl:''}`;
  return shell('Registration',`${crumbs([['Events & Engagements',"!pickCat('')"],[e.title,'#/event/'+e.id],['Register']])}
  <div class="card regwrap">
   <div class="row between wrap"><h2 style="font-weight:500;font-size:20px">Participant details</h2>${S.role==='parent'?`<button class="btn btn-o" style="background:var(--primary-50);border-color:var(--primary);color:var(--primary)" onclick="addStudent()">${ic('plus',14)}Add Participant</button>`:''}</div>
@@ -1320,7 +1370,7 @@ function makeBookings(status,extra){const r=S.reg,e=ev(r.ev);const c=calc();cons
  const passSum=c.L.filter(l=>l[2]==='pass').reduce((x,l)=>x+l[1],0)||1;const out=[];
  ps.forEach((p,i)=>{const P=passesFor(e,p);const k=r.pass[p.id]||P[0][0];const pass=P.find(q=>q[0]===k)||P[0];
   const share=Math.round((c.total+(r.conv||0))*(pass[2]/passSum))||0;
-  out.push(Object.assign({id:'R-'+(24901+S.myRegs.length+i),ev:e.id,who:[p.name],pid:p.id,status,tickets:'1 × '+pass[1],amt:ps.length===1?c.total+(r.conv||0):share,orig:pass[2],txn:null,seat:'Zone 3 · Gate B',date:'04 Dec 2026',tee:{[p.name]:(r.info[p.id]||{}).tee||'M'},venue:r.venue},extra||{}))});
+  out.push(Object.assign({id:'R-'+(24901+S.myRegs.length+i),ev:e.id,who:[p.name],pid:p.id,status,tickets:'1 × '+pass[1],amt:ps.length===1?c.total+(r.conv||0):share,orig:pass[2],txn:null,seat:'Zone 3 · Gate B',date:'04 Dec 2026',tee:{[p.name]:(r.info[p.id]||{}).tee||'M'},venue:r.venue,stop:r.add&&r.add.bus&&r.stop?r.stop:null},extra||{}))});
  S.myRegs.unshift(...out);S.drafts=S.drafts.filter(d=>d.ev!==e.id);S.newRefs=out.map(x=>x.id);S.bkP=out[0]?out[0].pid:S.bkP;return out}
 function confirmPay(ok){modal('Confirming Payment',`<div style="text-align:center;padding:20px"><div class="live-dot" style="width:16px;height:16px;background:var(--primary)"></div><p class="mt12"><b>Confirming payment…</b></p><p class="small muted">This will only take a few seconds.</p></div>`);
  setTimeout(()=>{closeModal();const r=S.reg;r.txn='TXN'+(8823410000+Math.floor(Math.random()*99999));
