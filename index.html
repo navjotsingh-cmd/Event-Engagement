@@ -88,15 +88,16 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .tk{position:relative;width:360px;max-width:100%;background:#E8ECFC;border:1px solid #D5DCF5;border-radius:16px;overflow:hidden}
 .tk-bg{position:absolute;inset:0;width:100%;height:100%}
 .tk-ball{position:absolute;width:200px;height:200px;right:-48px;top:-30px}
-.tk-racket{position:absolute;width:190px;height:290px;left:-40px;top:380px;opacity:.9}
+.tk-racket{position:absolute;width:190px;height:290px;left:-40px;bottom:10px;opacity:.9}
 .tk-in{position:relative;padding:30px 28px 22px}
 .tk-t{font-family:var(--display);font-weight:400;color:#2560E8;font-size:36px;line-height:1.12;text-transform:uppercase;margin:44px 0 26px;letter-spacing:.2px;max-width:280px}
 .tk-r{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:#1d2433;margin-top:12px}.tk-r .svg{flex:none;margin-top:1px}
+.tk-tm{display:grid;grid-template-columns:auto auto;gap:4px 20px}.tk-tm small{display:block;font-size:12.5px;color:#3A4152;margin-bottom:2px}.tk-tm b{font-weight:500;font-size:14.5px;white-space:nowrap}.tk-v{font-weight:500;font-size:15.5px;line-height:1.35;display:block}.tk-ad{font-size:13.5px;line-height:1.45;color:#3A4152;margin-top:3px}
 .tk-n{font-size:16.5px;margin-top:30px;color:#1d2433}
 .tk-g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:10px}.tk-g small{display:block;font-size:12.5px;color:#3A4152;margin-bottom:6px}.tk-g b{font-weight:400;font-size:13.5px;color:#2560E8;display:flex;align-items:center;gap:6px}
-.tk-perf{position:relative;height:120px;display:flex;align-items:center}
-.tk-notch{position:absolute;width:120px;height:120px;border-radius:50%;background:#fff;top:0}.tk-notch.l{left:-60px;border-right:1px solid #D5DCF5}.tk-notch.r{right:-60px;border-left:1px solid #D5DCF5}
-.tk-dash{position:absolute;left:62px;right:62px;top:59px;border-top:3px dashed #fff}
+.tk-perf{position:relative;height:76px;display:flex;align-items:center}
+.tk-notch{position:absolute;width:76px;height:76px;border-radius:50%;background:#fff;top:0}.tk-notch.l{left:-38px;border-right:1px solid #D5DCF5}.tk-notch.r{right:-38px;border-left:1px solid #D5DCF5}
+.tk-dash{position:absolute;left:42px;right:42px;top:37px;border-top:3px dashed #fff}
 .tk-qr{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 20px 26px;text-align:center}.tk-qrb{background:#fff;border-radius:12px;padding:10px;border:1px solid #D5DCF5}.tk-qrb svg{display:block}.tk-qr small{font-size:12.5px;color:#3A4152}
 .cd-h{display:flex;align-items:center;gap:22px;padding:20px 20px 16px;margin:0 0 0;border-bottom:2px solid #E6E8EC;margin:0 0 0}.cd-h h2{font-size:26px;font-weight:500;flex:1}.cd-h h2 span{font-size:15px;color:#4A4F57;font-weight:400;margin-left:4px}
 .cd-clear{color:#8A8F99;font-size:14px;cursor:pointer}.cd-clear.off{pointer-events:none;opacity:.5}
@@ -1494,8 +1495,14 @@ function vMy(){
   ${groups.length?groups.map(([m,items],i)=>`<div class="row between mb8" style="margin-top:20px"><span style="font-size:14px;font-weight:600">${m}</span>${i===0?`<button class="bksort" title="${S.bkSort==='desc'?'Latest first':'Earliest first'}" onclick="S.bkSort=S.bkSort==='desc'?'asc':'desc';toast('Sorted: '+(S.bkSort==='desc'?'latest first':'earliest first'),'check');render()"><svg class="svg" style="width:16px;height:16px;color:var(--primary)" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>Sort by</button>`:''}</div><div class="col" style="gap:10px">${items.map(card).join('')}</div>`).join('')
   :`<div class="dashed mt24" style="padding:32px">${ic('ticket',24)}<p class="mt8"><b style="color:var(--text);font-weight:500">No bookings for ${me.name.split(' ')[0]} yet</b></p><p class="small muted mt8"><a onclick="pickCat('')">Explore events</a></p></div>`}
  </div></main></div>`}
+/* reporting time: from the agenda when it opens with reporting, else 45 min before start (15 min for online) */
+function timings(e){const [st,en]=e.time.split('–').map(x=>x.trim());const a=(AGENDA[e.id]||[])[0];
+ if(a&&/reporting/i.test(a[0][1])&&a[1])return {rep:a[0][0],start:a[1][0],end:en};
+ const m=st.match(/(\d+):(\d+)\s*(AM|PM)/i);if(!m)return {rep:st,start:st,end:en};
+ const t=((+m[1]%12)+(/pm/i.test(m[3])?12:0))*60+ +m[2]-(e.mode==='Online'?15:45);const h=Math.floor(t/60);
+ return {rep:((h%12)||12)+':'+String(t%60).padStart(2,'0')+' '+(h>=12?'PM':'AM'),start:st,end:en}}
 function ticketHTML(e,name,bid){const bk=(S.myRegs||[]).find(x=>x.id===bid)||{};const V=venuesOf(e)[bk.venue||0]||venuesOf(e)[0];
- const d=new Date(e.d);const ds=isNaN(d)?e.date:d.getDate()+' '+MON[d.getMonth()].slice(0,3)+' '+d.getFullYear();
+ const d=new Date(e.d);const T=timings(e),online=e.mode==='Online';const ds=bk.newDate?bk.newDate.replace(/^\w+,\s*0?/,''):isNaN(d)?e.date:d.getDate()+' '+MON[d.getMonth()].slice(0,3)+' '+d.getFullYear();
  const ph=(typeof LG!=='undefined'&&LG.phone)||'8888888888';const reg='REG-'+(bk.date?'2026'+String(new Date(bk.date).getMonth()+1).padStart(2,'0')+String(new Date(bk.date).getDate()).padStart(2,'0'):'20261204')+'-'+String((hash(String(bid||name))%9000)+1000);
  const st=bk.stop;
  return `<div class="tk"><svg class="tk-bg" viewBox="0 0 360 760" preserveAspectRatio="none" fill="none" stroke="#C9D2F3" stroke-width="1">
@@ -1505,14 +1512,15 @@ function ticketHTML(e,name,bid){const bk=(S.myRegs||[]).find(x=>x.id===bid)||{};
   <div class="tk-in"><span class="logo" style="font-size:24px;color:#1E94D6">OS<i style="color:#EE5A2B">E</i><small style="color:#1E94D6;font-size:7px">HUB</small></span>
    <h2 class="tk-t">${e.title}</h2>
    <div class="tk-r">${ic('calendar',20)}<span>Event starts on ${ds}</span></div>
-   <div class="tk-r">${ic('pin',20)}<span>${V[0]}</span></div>
+   <div class="tk-r">${ic('clock',20)}<div class="tk-tm"><div><small>${online?'Join from':'Reporting time'}</small><b>${T.rep}</b></div><div><small>Event time</small><b>${T.start} – ${T.end}</b></div></div></div>
+   <div class="tk-r">${ic('pin',20)}<div><b class="tk-v">${V[0]}</b><div class="tk-ad">${online?'Join link is in My Bookings before the event':V[1]}</div></div></div>
    <div class="tk-n">${name}</div>
    <div class="tk-g"><div><small>Reg No.</small><b>${reg}</b></div><div><small>Contact</small><b>${ic('phone',14)} +91 ${ph.slice(0,5)}${ph.slice(5)}</b></div>
     ${st?`<div><small>Pick-up</small><b style="color:#1d2433">${stopTxt(st.pick,'pick')}</b></div><div><small>Drop</small><b style="color:#1d2433">${stopTxt(st.drop,'drop')}</b></div>`:''}</div></div>
   <div class="tk-perf"><span class="tk-notch l"></span><span class="tk-dash"></span><span class="tk-notch r"></span></div>
   <div class="tk-qr"><div class="tk-qrb">${qr('PASS|'+(bid||'')+'|'+name,150)}</div><small>Scan at the entry gate · valid only for ${name.split(' ')[0]}</small></div></div>`}
 function showPass(id,name,seat,bid){const e=ev(id);$('#modal').innerHTML=`<div class="tkw"><div class="tk-tools"><button title="Download pass" onclick="toast('Event pass downloaded','download')">${ic('download',22)}</button><button title="Close" onclick="closeModal()">${ic('x',22)}</button></div>${ticketHTML(e,name,bid)}</div>`;$('#modal').style.maxWidth='750px';$('#modalBg').classList.add('on')}
-function preEvent(id){const e=ev(id);modal('Before you go',`<dl class="kv"><dt>Reporting time</dt><dd>7:45 AM (45 min before start)</dd><dt>Entry gate</dt><dd>Gate B – participants · Gate A – parents</dd><dt>Parking</dt><dd>Basement P2, limited. Shuttle from Andheri stn.</dd><dt>Dress code</dt><dd>School sports uniform</dd><dt>What to bring</dt><dd>${e.bring.join(', ')||'—'}</dd><dt>Emergency contact</dt><dd>Event desk +91 22 4000 1234</dd><dt>Medical</dt><dd>First-aid at Gate B, ambulance on standby</dd></dl><div class="mapbox mt16"><div class="pin"></div></div><div class="row mt12"><button class="btn btn-o btn-sm" onclick="toast('Map downloaded','download')">${ic('map',13)}Parking &amp; gate map${P()}</button><button class="btn btn-o btn-sm" onclick="toast('Bus route PDF downloaded','download')">${ic('file',13)}Bus routes</button></div>`)}
+function preEvent(id){const e=ev(id);modal('Before you go',`<dl class="kv"><dt>Reporting time</dt><dd>${timings(e).rep} (event starts ${timings(e).start})</dd><dt>Entry gate</dt><dd>Gate B – participants · Gate A – parents</dd><dt>Parking</dt><dd>Basement P2, limited. Shuttle from Andheri stn.</dd><dt>Dress code</dt><dd>School sports uniform</dd><dt>What to bring</dt><dd>${e.bring.join(', ')||'—'}</dd><dt>Emergency contact</dt><dd>Event desk +91 22 4000 1234</dd><dt>Medical</dt><dd>First-aid at Gate B, ambulance on standby</dd></dl><div class="mapbox mt16"><div class="pin"></div></div><div class="row mt12"><button class="btn btn-o btn-sm" onclick="toast('Map downloaded','download')">${ic('map',13)}Parking &amp; gate map${P()}</button><button class="btn btn-o btn-sm" onclick="toast('Bus route PDF downloaded','download')">${ic('file',13)}Bus routes</button></div>`)}
 function manage(id){modal('Manage registration '+id,`<div class="col">
  <button class="pcard" style="text-align:left;background:#fff" onclick="refundModal('${id}')">${ic('refresh',20)}<div><b>Request refund / cancel</b><div class="small muted">Refund is calculated per the event policy.</div></div></button>
  <button class="pcard" style="text-align:left;background:#fff" onclick="reissueModal()">${ic('ticket',20)}<div><b>Lost pass – re-issue</b>${P()}<div class="small muted">Old QR is invalidated; ID validation required.</div></div></button>
