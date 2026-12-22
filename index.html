@@ -42,7 +42,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .hs-ph{position:absolute;left:50px;right:70px;pointer-events:none;font-size:16px;color:#4A4F57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-ph b{font-weight:600;color:#1d2433;display:inline-block;animation:hsin .45s ease}
 @keyframes hsin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hsearch input:focus~.hs-ph,.hsearch input:not(:placeholder-shown)~.hs-ph{display:none}.hs-art{flex:none;margin-left:auto}
-.hsearch input{border:0;outline:none;flex:1;height:100%;background:transparent;color:var(--text);font-size:16px}
+.hsearch{min-width:0}.hsearch input{min-width:0;width:0;border:0;outline:none;flex:1;height:100%;background:transparent;color:var(--text);font-size:16px}
 .hnav{display:flex;align-items:center;gap:26px;margin-left:auto;height:100%}
 .hnav>a,.hnav>.dd>button{color:#3F444C;cursor:pointer;font-weight:400;font-size:16px;height:72px;display:flex;align-items:center;gap:4px;border:0;background:none;border-bottom:2px solid transparent;padding:0;white-space:nowrap}
 .hnav>a:hover,.hnav>.dd>button:hover{color:var(--text)}
@@ -116,6 +116,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .cd-go{width:100%;height:46px;border:0;border-radius:999px;background:#3B63DD;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;margin-top:16px}.cd-go:hover{background:#2F55CF}.cd-go:disabled{background:#B9C5EE;cursor:not-allowed}
 @media(max-width:640px){.ci{flex-wrap:wrap;padding:14px}.ci-th{width:72px;height:72px}.ci-p{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.ci-a{margin-top:0;padding-top:0}}
 .dr-f{border-top:1px solid var(--border);padding:16px 24px 20px}
+@media(max-width:1280px){.hdr-in{gap:18px}.hnav{gap:16px}.hnav>a,.hnav>.dd>button{font-size:15px}.hs-art{display:none}.hs-ph{right:12px;font-size:14.5px}.hs-ph b{display:inline;animation:none}}
 .hlogin{background:#3B63DD;color:#fff;border:0;border-radius:10px;height:44px;padding:0 18px;font:inherit;font-size:15.5px;font-weight:500;cursor:pointer}.hlogin:hover{background:#2F55CF}
 .hnav>a.on,.hnav>.dd>button.on{color:var(--primary);border-bottom-color:var(--primary)}
 .dd{position:relative;height:100%;display:flex;align-items:center}
@@ -1268,7 +1269,7 @@ function vRegister(){
   return `<div class="ppc ${on?'on':''} ${off?'off':''}" title="${why.replace(/"/g,'&quot;')}" onclick="${off?`whyNot('${p.id}')`:`selP('${p.id}')`}">
    <span class="cb">${on?ic('check',13):''}</span>
    <div class="avatar" style="background:${off?'#B9BFD0':p.adult?'var(--pink)':'var(--primary)'};color:#fff">${p.ini}</div>
-   <div style="flex:1;min-width:0"><div class="row between" style="gap:6px"><b>${p.name}${p.adult?' (You)':''}</b>${off||s!=='Eligible'?`<span class="pbadge ${sc}">${s}</span>`:(!p.adult&&!p.vib?`<button class="iconbtn" style="border:0;width:24px;height:24px" title="Edit participant" onclick="event.stopPropagation();addStudent('${p.id}')">${ic('edit',14)}</button>`:'')}</div>
+   <div style="flex:1;min-width:0"><div class="row between" style="gap:6px"><b>${p.name}${p.adult?' (You)':''}</b>${off||s==='Waitlist'?`<span class="pbadge ${sc}">${s}</span>`:(!p.adult&&!p.vib?`<button class="iconbtn" style="border:0;width:24px;height:24px" title="Edit participant" onclick="event.stopPropagation();addStudent('${p.id}')">${ic('edit',14)}</button>`:'')}</div>
    <div class="small muted">${p.adult?'Parent / guardian':'Grade '+p.grade}</div><div class="ppc-sch small">${p.adult?ROLES.parent.name.split(' ')[1]+' family':p.vib?(p.school||'VIBGYOR High, Andheri'):p.school}</div></div></div>`};
  const gr=e.grades?`Grade ${e.grades[0]} – Grade ${e.grades[1]}`:'All ages';
  const evRow=`<div class="regev"><div class="regev-p">${poster(e,'sm')}</div>
@@ -1281,7 +1282,7 @@ function vRegister(){
  const pblock=p=>{const [s,sc]=pStatus(e,p);const C=checks(e,p);const P=passesFor(e,p);const k=r.pass[p.id]||P[0][0];
   const I=r.info[p.id]||(r.info[p.id]={tee:'M',med:''});const A=r.acc[p.id]||(r.acc[p.id]={wheel:false,sign:false,sensory:false,notes:''});
   const pr=(P.find(q=>q[0]===k)||P[0])[2];
-  return `<div class="pblk"><div class="pblk-h"><div class="avatar" style="background:${p.adult?'var(--pink)':'var(--primary)'};color:#fff">${p.ini}</div><div style="flex:1"><b style="font-weight:500;font-size:16px">${p.name}</b><div class="small muted">${p.adult?'Parent / guardian':`Grade ${p.grade} · Age ${p.age} · ${p.vib?'VIBGYOR student':'Non-VIBGYOR'}`}</div></div>${pill(s,sc)}<b style="font-weight:600;font-size:16px;margin-left:8px">${s!=='Waitlist'?(pr?inr(pr):'Free'):''}</b></div>
+  return `<div class="pblk"><div class="pblk-h"><div class="avatar" style="background:${p.adult?'var(--pink)':'var(--primary)'};color:#fff">${p.ini}</div><div style="flex:1"><b style="font-weight:500;font-size:16px">${p.name}</b><div class="small muted">${p.adult?'Parent / guardian':`Grade ${p.grade} · Age ${p.age} · ${p.vib?'VIBGYOR student':'Non-VIBGYOR'}`}</div></div>${s==='Action needed'||s==='Eligible'?'':pill(s,sc)}<b style="font-weight:600;font-size:16px;margin-left:8px">${s!=='Waitlist'?(pr?inr(pr):'Free'):''}</b></div>
    <div class="pblk-b">
       
    ${s==='Waitlist'?`<div class="alert warn mt12">${ic('clock')}<span class="small">All seats are booked. Join the waitlist — if a seat opens you’ll get 24 hours to confirm and pay.</span></div>`:''}
